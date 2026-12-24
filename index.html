@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Kamel Nasralli">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<script>window.STANDALONE=true</script>
+<title>Plan de levage pétrolier</title>
+<meta name="claude:search" content="Calculateur de levage pour raffinerie et installations pétrolières : charge grue, élingues, retournement de colonne stripper, sol et vent. Génère un plan de levage, un mode opératoire (method statement) et une analyse des risques, en français.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: onglets + formulaire et résultats en colonnes qui s'empilent sur mobile */
+:root{--bg:#eef1f3;--card:#fff;--fg:#17222b;--mut:#566672;--line:#c9d2d8;--acc:#0b5d7a;--on:#fff;--ok:#1e7a46;--warn:#96600a;--bad:#b3261e;--head:"Barlow Condensed",Impact,sans-serif;--body:"Barlow",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10171c;--card:#19232a;--fg:#e4ebef;--mut:#9aabb6;--line:#334550;--acc:#55b8d6;--on:#06202a;--ok:#5fcb8c;--warn:#efb44d;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10171c;--card:#19232a;--fg:#e4ebef;--mut:#9aabb6;--line:#334550;--acc:#55b8d6;--on:#06202a;--ok:#5fcb8c;--warn:#efb44d;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.wrap{max-width:1000px;margin:auto}
+h1,h2,h3{font-family:var(--head);margin:0 0 8px;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.15rem;margin-top:12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{font:600 14px var(--body);padding:8px 12px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer}
+button[aria-selected=true],button.main{background:var(--acc);color:var(--on)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;align-items:start}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:end}
+label{display:block;font-size:13px;color:var(--mut)}
+input,select,textarea{width:100%;font:15px var(--body);padding:7px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
+textarea{min-height:120px;resize:vertical}
+.r{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0;font-variant-numeric:tabular-nums}
+.r b{text-align:right}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.verdict{font:700 1.3rem var(--head);border:2px solid currentColor;border-radius:6px;padding:10px;margin-bottom:12px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.note{font-size:13px;color:var(--mut)}
+svg text{fill:var(--mut);font:12px var(--body)}
+@media print{nav,.noprint{display:none!important}section[hidden]{display:block!important}body{background:#fff;color:#000}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<div class="wrap">
+<div class="noprint" style="text-align:right"><button id="lang" type="button">🌐 English</button></div>
+<h1>Plan de levage pétrolier</h1>
+<div><b>Application créée par Kamel Nasralli</b></div>
+<div class="note">Exemple prérempli : démontage d'une colonne stripper de 50 t. Toutes les valeurs d'exemple sont à remplacer par les données réelles. Outil d'aide : il ne remplace pas la validation par une personne compétente.</div>
+<nav role="tablist" id="nav"></nav>
+
+<section id="s0">
+<div class="card"><h2>Assistant : vos données</h2>
+<div class="f" id="ga"></div>
+<div class="note">Le reste est calculé automatiquement. Hypothèses : centre de gravité au milieu, élingues à 30° environ de la verticale.</div></div>
+<div class="card"><h2>Grues proposées</h2><div id="reco"></div><div class="scroll"><table id="cranes"></table></div>
+<div class="note">Capacités <b>indicatives</b> par classe de grue, sans marque ni modèle (les plus grosses classes sont souvent des grues sur chenilles, à étudier à part), y compris sur fléchette, et sans correction pour la longueur de la flèche principale. Avant toute commande, saisir la valeur de l'abaque du constructeur dans « Capacité abaque à cette portée ».</div></div>
+<div id="verdict" class="verdict" aria-live="polite"></div>
+<div class="cols">
+<div>
+<div class="card"><h2>Charge et grue principale</h2><div class="f" id="g1"></div></div>
+<div class="card"><h2>Élingage</h2><div class="f" id="g2"></div></div>
+<div class="card" id="cardT"><h2>Retournement (grue de queue)</h2><div class="f" id="g3"></div><div class="note">Distances mesurées depuis la base de la colonne. Tourillons principaux supposés sur l'axe ; oreille de queue sur la face orientée vers le haut quand la colonne est horizontale.</div></div>
+<div class="card"><h2>Sol et vent</h2><div class="f" id="g4"></div></div>
+</div>
+<div>
+<div class="card"><h2>Résultats</h2><div id="res"></div></div>
+<div class="card" id="cardC"><h2>Charges pendant le retournement</h2><div id="chart"></div><div class="scroll"><table id="tbl"></table></div></div>
+</div>
+</div>
+</section>
+
+<section id="s1" hidden><div class="card"><h2>Plan de levage (Lifting Operation Plan)</h2><div class="f" id="g5"></div></div><div class="card scroll" id="plan"></div></section>
+<section id="s2" hidden><div class="card"><h2>Mode opératoire (Method Statement)</h2><div class="note">Texte modifiable. ⛔ = point d'arrêt : signature obligatoire avant de continuer.</div><div id="ms"></div></div></section>
+<section id="s3" hidden><div class="card"><h2>Analyse des risques (JSA)</h2><div class="scroll"><table id="jsa"></table></div></div></section>
+<section id="s4" hidden><div class="card"><h2>Check-list avant levage</h2><div id="chk"></div></div>
+<div class="card"><h2>Références</h2><ul>
+<li>ASME P30.1 : planification des levages</li><li>ASME B30.5 : grues mobiles</li><li>ASME B30.9 : élingues</li><li>ASME B30.26 : accessoires (manilles, anneaux)</li><li>ASME B30.20 et BTH-1 : palonniers et dispositifs sous crochet</li><li>BS 7121 et LOLER : utilisation sûre des grues (cadre britannique)</li><li>API RP 2D : grues offshore (non applicable à une grue mobile à terre)</li><li>DNV-ST-N001 : opérations maritimes</li><li>IOGP Life-Saving Rules : levage mécanique sécurisé</li></ul>
+<div class="note">Vérifier l'édition en vigueur. La procédure du client et la réglementation locale priment. Les seuils et coefficients par défaut sont des usages courants à confirmer, pas des exigences uniques des normes.</div></div></section>
+
+<section id="s5" hidden>
+<div class="card"><h2>Vue de côté (élévation)</h2><div id="sk1"></div></div>
+<div class="card"><h2>Vue en plan (implantation)</h2><div id="sk3"></div></div>
+<div class="card" id="cardS"><h2>Phases de retournement</h2><div id="sk2"></div></div>
+<p class="note">Croquis de principe établis à partir des données de l'assistant. Un équipement horizontal est dessiné dans l'axe de la flèche. L'obstacle est contrôlé seulement dans le plan du levage (axe grue → équipement), pas sur le trajet de rotation. Ce ne sont pas des plans d'exécution : positions, obstacles et réseaux à relever sur site.</p></section>
+<div class="noprint"><button class="main" id="copy">Copier le dossier complet</button> <button id="print" hidden>Imprimer / PDF</button> <button id="reset">Remettre l'exemple</button> <span id="msg" role="status" class="note"></span><textarea id="out" hidden aria-label="Dossier à copier"></textarea></div>
+<p class="note">Application créée par Kamel Nasralli</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const F={g1:[['W','Poids net équipement (t)',50],['add','Ajouts : internes, calorifuge, dépôts (t)',0],['cf','Coefficient incertitude poids',1.10],['hb','Moufle / crochet (t)',1.8],['rig','Élingues, manilles, palonnier (t)',1.5],['R','Portée grue (m)',14],['cap','Capacité abaque à cette portée (t)',78],['lim','Utilisation max autorisée (%)',75]],
+g2:[['daf','Coefficient dynamique (DAF)',1.10],['n','Brins porteurs retenus (max 2)',2],['d1','Distance horizontale CdG → point 1 (m)',1.3],['d2','Distance horizontale CdG → point 2 (m)',1.3],['h','Hauteur crochet au-dessus des points (m)',4],['wll','CMU de chaque élingue, mode utilisé (t)',40],['sh','CMU de chaque manille (t)',55]],
+g3:[['a','Position points principaux (m)',18],['cg','Position centre de gravité (m)',10],['b','Position point de queue (m)',1],['e','Déport radial point de queue (m)',1.3],['rigT','Crochet + gréement de queue (t)',1.2],['capT','Capacité grue de queue (t)',40]],
+g4:[['crane','Grue + contrepoids (t)',156],['pct','Part sur le stabilisateur le plus chargé (%)',50],['react','Réaction constructeur (t), 0 = estimer',0],['mat','Surface du tapis de répartition (m²)',6.25],['soil','Pression admissible du sol (kPa)',200],['D','Diamètre ou hauteur exposée au vent (m)',2.6],['L','Longueur exposée au vent (m)',20],['v','Vent mesuré, rafales (m/s)',6],['vmax','Vent limite (abaque / étude) (m/s)',9]]};
+const P=[['projet','Projet / unité','Démontage stripper – unité (à préciser)'],['tag','Repère équipement','C-xxx (stripper)'],['date','Date prévue',''],['lieu','Lieu','Raffinerie / site (à préciser)'],['grue','Grue principale','Grue mobile 250 t (exemple)'],['queue','Grue de queue','Grue mobile 90 t (exemple)'],['ap','Appointed Person / concepteur',''],['sup','Superviseur levage',''],['op','Grutier(s)',''],['rg','Élingueur / chef de manœuvre',''],['radio','Canal radio','']];
+const ST=[
+['1. Étude et préparation','Visite du site, plans et poids certifiés de la colonne, position du CdG\nVérification par calcul des tourillons / oreilles, y compris pendant le retournement\nÉtude de sol, réseaux enterrés, caniveaux ; lignes électriques et encombrements\nPlan de levage approuvé ; permis de travail et permis de levage\nCertificats valides : grues, élingues, manilles, palonnier ; aptitudes du personnel\n⛔ Approbation du plan par l\'Appointed Person et le client'],
+['2. Mise en sécurité du procédé','Arrêt, dépressurisation, vidange et consignation (LOTO) selon le plan d\'isolement\nPose des joints pleins ; décontamination, vapeur / azote, puis ventilation\nTest atmosphère : O2, LIE, H2S, benzène\nRisque de sulfure de fer pyrophorique : garder les internes humides\nContrôle NORM si applicable\n⛔ Certificat de dégazage signé par l\'exploitation'],
+['3. Installation des grues','Balisage et exclusion de la zone, personnes non nécessaires évacuées\nTapis sous stabilisateurs, mise à niveau, configuration conforme à l\'abaque\nVérification journalière des grues et inspection du gréement\nTest anémomètre, radio et dispositifs de sécurité (LMI)'],
+['4. Déconnexion','Réunion de lancement (toolbox talk) avec rôles et signaux ; un seul chef de manœuvre\nDépose tuyauteries, instruments, câbles ; arrimage ou retrait des éléments libres\nPeser ou réévaluer le poids si des dépôts sont suspectés\nAccrocher la grue principale et mettre une légère tension définie au plan\nDesserrer les écrous d\'ancrage seulement après accrochage\n⛔ Contrôle : tous les liens et écrous libérés'],
+['5. Levage','Lever de 100 à 200 mm, stopper, vérifier charge LMI, freins, sol, élingues, verticalité\nSi la charge LMI dépasse la prévision : reposer et recalculer. Ne jamais arracher une charge coincée\nLever et déplacer lentement, cordes de guidage, personne sous la charge\n⛔ Feu vert du superviseur après le levage d\'essai'],
+['6. Retournement et pose','Accrocher la grue de queue avant de commencer la rotation\nRotation synchronisée par un seul chef de manœuvre, câbles verticaux (pas de traction oblique)\nSurveiller les deux indicateurs de charge à chaque palier\nPoser sur berceaux calculés, caler et arrimer avant de décrocher'],
+['7. Clôture et urgence','Obturer les brides, identifier et transférer la colonne ; débalisage, remise des permis\nArrêt immédiat (STOP) par toute personne : vent limite, orage, perte radio, anomalie, intrusion\nEn urgence : mettre la charge en sécurité si possible, évacuer, alerter les secours du site']];
+const J=[['Danger','Conséquence','Mesures de maîtrise','Risque résiduel'],['Chute de charge','Décès, dommage procédé','Gréement certifié, levage d\'essai, zone d\'exclusion','Moyen'],['Renversement de grue','Décès, perte majeure','Étude de sol, tapis, abaque, anémomètre','Moyen'],['Poids sous-estimé','Surcharge','Poids certifié, coefficient, lecture LMI','Moyen'],['Hydrocarbures / H2S / benzène','Intoxication, incendie','Isolement, joints pleins, tests gaz, ARI si requis','Moyen'],['Sulfure de fer pyrophorique','Incendie','Maintien humide, surveillance feu','Faible'],['Personnes entre charge et structure','Écrasement','Cordes de guidage, positions définies','Moyen'],['Vent / météo','Balancement, collision','Limite de vent, suspension des travaux','Faible'],['Travail en hauteur à l\'accrochage','Chute','Nacelle ou échafaudage, harnais','Faible'],['Équipements voisins en service','Fuite, incendie','Trajectoire sans survol, protections, coordination','Moyen']];
+const CK=['Plan de levage approuvé et permis signés','Isolement et dégazage confirmés','Poids et CdG vérifiés','Tourillons / oreilles vérifiés','Certificats grues et accessoires valides','Sol et tapis contrôlés','Vent mesuré sous la limite','Zone balisée, toolbox talk fait','Radios testées, chef de manœuvre désigné','Écrous et liaisons libérés'];
+
+let save={};try{save=JSON.parse(localStorage.getItem('levage')||'{}')}catch(e){}
+const store=()=>{try{localStorage.setItem('levage',JSON.stringify(save))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---- langue FR / EN ----
+const EN=`Plan de levage pétrolier|Oil & gas lifting plan
+Application créée par Kamel Nasralli|Application created by Kamel Nasralli
+Exemple prérempli : démontage d'une colonne stripper de 50 t. Toutes les valeurs d'exemple sont à remplacer par les données réelles. Outil d'aide : il ne remplace pas la validation par une personne compétente.|Pre-filled example: removal of a 50 t stripper column. Replace all example values with real data. Support tool only: it does not replace approval by a competent person.
+Calculs|Calculations
+Plan de levage|Lifting plan
+Méthode|Method
+Risques|Risks
+Croquis|Sketches
+Assistant : vos données|Assistant: your data
+Le reste est calculé automatiquement. Hypothèses : centre de gravité au milieu, élingues à 30° environ de la verticale.|Everything else is calculated automatically. Assumptions: centre of gravity at mid-length, slings about 30° from vertical.
+Grues proposées|Proposed cranes
+Capacités|Crane capacities are
+indicatives|indicative
+par classe de grue, sans marque ni modèle (les plus grosses classes sont souvent des grues sur chenilles, à étudier à part), y compris sur fléchette, et sans correction pour la longueur de la flèche principale. Avant toute commande, saisir la valeur de l'abaque du constructeur dans « Capacité abaque à cette portée ».|values per crane class, with no make or model (the largest classes are often crawler cranes, to be studied separately), including on jib, and with no correction for main boom length. Before ordering, enter the manufacturer's load chart value in "Chart capacity at this radius".
+Charge et grue principale|Load and main crane
+Élingage|Rigging
+Retournement (grue de queue)|Upending (tail crane)
+Distances mesurées depuis la base de la colonne. Tourillons principaux supposés sur l'axe ; oreille de queue sur la face orientée vers le haut quand la colonne est horizontale.|Distances measured from the column base. Main trunnions assumed on the axis; tail lug on the face pointing up when the column is horizontal.
+Sol et vent|Ground and wind
+Résultats|Results
+Charges pendant le retournement|Loads during upending
+Plan de levage (Lifting Operation Plan)|Lifting Operation Plan
+Mode opératoire (Method Statement)|Method Statement
+Texte modifiable. ⛔ = point d'arrêt : signature obligatoire avant de continuer.|Editable text. ⛔ = hold point: signature required before continuing.
+Analyse des risques (JSA)|Job Safety Analysis (JSA)
+Check-list avant levage|Pre-lift checklist
+Références|References
+ASME P30.1 : planification des levages|ASME P30.1: lift planning
+ASME B30.5 : grues mobiles|ASME B30.5: mobile cranes
+ASME B30.9 : élingues|ASME B30.9: slings
+ASME B30.26 : accessoires (manilles, anneaux)|ASME B30.26: rigging hardware (shackles, rings)
+ASME B30.20 et BTH-1 : palonniers et dispositifs sous crochet|ASME B30.20 and BTH-1: spreader beams and below-the-hook devices
+BS 7121 et LOLER : utilisation sûre des grues (cadre britannique)|BS 7121 and LOLER: safe use of cranes (UK framework)
+API RP 2D : grues offshore (non applicable à une grue mobile à terre)|API RP 2D: offshore cranes (not applicable to an onshore mobile crane)
+DNV-ST-N001 : opérations maritimes|DNV-ST-N001: marine operations
+IOGP Life-Saving Rules : levage mécanique sécurisé|IOGP Life-Saving Rules: safe mechanical lifting
+Vérifier l'édition en vigueur. La procédure du client et la réglementation locale priment. Les seuils et coefficients par défaut sont des usages courants à confirmer, pas des exigences uniques des normes.|Check the current edition. Client procedures and local regulations take precedence. Default limits and factors are common practice to be confirmed, not single requirements of the standards.
+Vue de côté (élévation)|Side view (elevation)
+Vue en plan (implantation)|Plan view (layout)
+Phases de retournement|Upending stages
+Croquis de principe établis à partir des données de l'assistant. Un équipement horizontal est dessiné dans l'axe de la flèche. L'obstacle est contrôlé seulement dans le plan du levage (axe grue → équipement), pas sur le trajet de rotation. Ce ne sont pas des plans d'exécution : positions, obstacles et réseaux à relever sur site.|Schematic sketches based on the assistant data. Horizontal equipment is drawn in line with the boom. The obstacle is checked only in the lifting plane (crane → equipment axis), not along the slew path. These are not construction drawings: survey positions, obstacles and services on site.
+Copier le dossier complet|Copy full file
+Imprimer / PDF|Print / PDF
+Remettre l'exemple|Reset example
+Confirmer : effacer mes saisies|Confirm: erase my entries
+Dossier à copier|File to copy
+Sélectionnez puis copiez le texte.|Select the text and copy it.
+Dossier copié.|File copied.
+Type d'équipement|Equipment type
+Colonne / réacteur vertical|Vertical column / reactor
+Ballon / échangeur horizontal|Horizontal drum / exchanger
+Caisson / pompe / module|Skid / pump / module
+Automatique|Automatic
+Sans|None
+sans|none
+Grue|Crane
+Capacité|Capacity
+Usage|Utilisation
+Avis|Assessment
+Choisir|Select
+convient|suitable
+aucun|none
+CONFLIT|CLASH
+Manilles|Shackles
+Manille|Shackle
+Vent|Wind
+Angle|Angle
+Principale (t)|Main (t)
+Queue (t)|Tail (t)
+Projet / unité|Project / unit
+Repère équipement|Equipment tag
+Date prévue|Planned date
+Lieu|Location
+Appointed Person / concepteur|Appointed Person / planner
+Superviseur levage|Lifting supervisor
+Grutier(s)|Crane operator(s)
+Élingueur / chef de manœuvre|Rigger / signaller
+Canal radio|Radio channel
+à renseigner|to be completed
+à préciser|to be specified
+à étudier|to be studied
+Sans objet|Not applicable
+Catégorie|Category
+Résultat|Result
+Approbations|Approvals
+Rôle|Role
+Nom|Name
+Signature / date|Signature / date
+Préparé (Appointed Person)|Prepared (Appointed Person)
+Vérifié (ingénieur)|Checked (engineer)
+Approuvé (client)|Approved (client)
+équipement|equipment
+obstacle|obstacle
+Conséquence|Consequence
+Mesures de maîtrise|Control measures
+Risque résiduel|Residual risk
+Chute de charge|Dropped load
+Décès, dommage procédé|Fatality, process damage
+Gréement certifié, levage d'essai, zone d'exclusion|Certified rigging, trial lift, exclusion zone
+Moyen|Medium
+Faible|Low
+Renversement de grue|Crane overturning
+Décès, perte majeure|Fatality, major loss
+Étude de sol, tapis, abaque, anémomètre|Ground study, mats, load chart, anemometer
+Poids sous-estimé|Underestimated weight
+Surcharge|Overload
+Poids certifié, coefficient, lecture LMI|Certified weight, factor, LMI reading
+Hydrocarbures / H2S / benzène|Hydrocarbons / H2S / benzene
+Intoxication, incendie|Poisoning, fire
+Isolement, joints pleins, tests gaz, ARI si requis|Isolation, blinds, gas tests, breathing apparatus if required
+Sulfure de fer pyrophorique|Pyrophoric iron sulphide
+Incendie|Fire
+Maintien humide, surveillance feu|Keep wet, fire watch
+Personnes entre charge et structure|People between load and structure
+Écrasement|Crushing
+Cordes de guidage, positions définies|Tag lines, defined positions
+Vent / météo|Wind / weather
+Balancement, collision|Swinging, collision
+Limite de vent, suspension des travaux|Wind limit, stop work
+Travail en hauteur à l'accrochage|Work at height during hook-up
+Chute|Fall
+Nacelle ou échafaudage, harnais|MEWP or scaffold, harness
+Équipements voisins en service|Live adjacent equipment
+Fuite, incendie|Leak, fire
+Trajectoire sans survol, protections, coordination|No overflying, protection, coordination
+Plan de levage approuvé et permis signés|Lifting plan approved and permits signed
+Isolement et dégazage confirmés|Isolation and gas-freeing confirmed
+Poids et CdG vérifiés|Weight and CoG verified
+Tourillons / oreilles vérifiés|Trunnions / lugs verified
+Certificats grues et accessoires valides|Crane and rigging certificates valid
+Sol et tapis contrôlés|Ground and mats checked
+Vent mesuré sous la limite|Measured wind below limit
+Zone balisée, toolbox talk fait|Area barricaded, toolbox talk done
+Radios testées, chef de manœuvre désigné|Radios tested, signaller appointed
+Écrous et liaisons libérés|Nuts and connections released`;
+// fragments des textes composés
+const FR=`Poids net équipement (t)|Equipment net weight (t)
+Ajouts : internes, calorifuge, dépôts (t)|Extras: internals, insulation, deposits (t)
+Coefficient incertitude poids|Weight contingency factor
+Moufle / crochet (t)|Hook block (t)
+Élingues, manilles, palonnier (t)|Slings, shackles, spreader (t)
+Portée grue (m)|Crane radius (m)
+Capacité abaque à cette portée (t)|Chart capacity at this radius (t)
+Utilisation max autorisée (%)|Max allowed utilisation (%)
+Coefficient dynamique (DAF)|Dynamic factor (DAF)
+Brins porteurs retenus (max 2)|Load-bearing legs counted (max 2)
+Distance horizontale CdG → point|Horizontal distance CoG → point
+Hauteur crochet au-dessus des points (m)|Hook height above lift points (m)
+CMU de chaque élingue, mode utilisé (t)|WLL of each sling, as rigged (t)
+CMU de chaque manille (t)|WLL of each shackle (t)
+Position points principaux (m)|Main lift point position (m)
+Position centre de gravité (m)|Centre of gravity position (m)
+Position point de queue (m)|Tail point position (m)
+Déport radial point de queue (m)|Tail point radial offset (m)
+Crochet + gréement de queue (t)|Tail hook + rigging (t)
+Capacité grue de queue (t)|Tail crane capacity (t)
+Grue + contrepoids (t)|Crane + counterweight (t)
+Part sur le stabilisateur le plus chargé (%)|Share on most loaded outrigger (%)
+Réaction constructeur (t), 0 = estimer|Manufacturer reaction (t), 0 = estimate
+Surface du tapis de répartition (m²)|Outrigger mat area (m²)
+Pression admissible du sol (kPa)|Allowable ground pressure (kPa)
+Diamètre ou hauteur exposée au vent (m)|Diameter or height exposed to wind (m)
+Longueur exposée au vent (m)|Length exposed to wind (m)
+Vent mesuré, rafales (m/s)|Measured wind, gusts (m/s)
+Vent limite (abaque / étude) (m/s)|Wind limit (chart / study) (m/s)
+Poids de l'équipement (t)|Equipment weight (t)
+Longueur (ou hauteur de colonne) (m)|Length (or column height) (m)
+Largeur ou diamètre (m)|Width or diameter (m)
+Hauteur propre, si horizontal ou caisson (m)|Own height, if horizontal or skid (m)
+Élévation de la base / du support (m)|Base / support elevation (m)
+Obstacle : hauteur (m), 0 si aucun|Obstacle: height (m), 0 if none
+Obstacle : distance axe grue → face proche (m)|Obstacle: crane axis → near face (m)
+Obstacle : largeur vue de côté (m)|Obstacle: width in side view (m)
+Portée : axe grue → équipement (m)|Radius: crane axis → equipment (m)
+Extension de flèche (fléchette)|Boom extension (jib)
+Extension de flèche|Boom extension
+ m à | m at 
+Angle de la fléchette (°)|Jib offset angle (°)
+Complétez les données (portée d'au moins 3 m).|Complete the data (radius at least 3 m).
+Grue principale proposée : |Proposed main crane: 
+Aucune grue de la liste ne convient avec ces données. Réduire la portée, ou faire une étude spéciale (grue sur chenilles, levage en tandem).|No crane in the list is suitable with this data. Reduce the radius, or carry out a special study (crawler crane, tandem lift).
+Grue affichée dans les calculs|Crane used in calculations
+NE CONVIENT PAS|NOT SUITABLE
+Flèche principale estimée|Estimated main boom
+Distance flèche – axe de la charge|Boom to load axis distance
+Hauteur de tête de flèche|Boom tip height
+au-delà de la charge : flèche non concernée|beyond the load: boom not affected
+sous la flèche : dégagement d'au moins 1 m|under the boom: at least 1 m clearance
+Grue de queue (à 10 m)|Tail crane (at 10 m)
+étude spéciale|special study
+Élingues (2 brins porteurs)|Slings (2 load-bearing legs)
+ t chacune, longueur ≈ | t each, length ≈ 
+CMU ≥ |WLL ≥ 
+Tapis sous stabilisateur|Outrigger mat
+Points de levage écartés : un palonnier peut être nécessaire, à dimensionner.|Widely spaced lift points: a spreader beam may be needed, to be designed.
+(pré-sélection)|(pre-selection)
+Grue mobile |Mobile crane 
+(exemple)|(example)
+Démontage stripper – unité (à préciser)|Stripper removal – unit (to be specified)
+C-xxx (stripper)|C-xxx (stripper)
+Raffinerie / site (à préciser)|Refinery / site (to be specified)
+Démontage : |Removal: 
+Colonne / réacteur vertical|Vertical column / reactor
+Ballon / échangeur horizontal|Horizontal drum / exchanger
+Caisson / pompe / module|Skid / pump / module
+flèche trop près de l'obstacle|boom too close to obstacle
+Flèche trop près de l'obstacle|Boom too close to obstacle
+hors portée|out of radius range
+Hors portée|Out of radius range
+capacité insuffisante|insufficient capacity
+flèche trop courte|boom too short
+Flèche trop courte|Boom too short
+flèche principale trop courte pour une fléchette|main boom too short for a jib
+Flèche principale trop courte pour une fléchette|Main boom too short for a jib
+flèche trop relevée|boom angle too steep
+Flèche trop relevée|Boom angle too steep
+flèche trop proche de la charge|boom too close to load
+Flèche trop proche de la charge|Boom too close to load
+Obstacle dans l'emprise de la grue|Obstacle within the crane footprint
+Obstacle à l'emplacement de l'équipement|Obstacle at the equipment position
+convient à |suitable at 
+ m de portée| m radius
+ avec fléchette | with jib 
+ + fléchette | + jib 
+fléchette |jib 
+ (mini | (min. 
+ m, angle | m, angle 
+Croquis indisponible avec ces données.|Sketch unavailable with this data.
+Configuration non conforme : |Non-compliant configuration: 
+zone interdite, rayon |exclusion zone, radius 
+obstacle à |obstacle at 
+portée |radius 
+grue de queue|tail crane
+Élévation du levage|Lift elevation
+Implantation vue de dessus|Layout from above
+Retournement à |Upending at 
+ degrés| degrees
+ : horizontal| : horizontal
+ : vertical| : vertical
+Trait plein : grue principale. Pointillé : grue de queue. Pour le démontage, lire de 90° vers 0°. Charges hors crochet et gréement.|Solid line: main crane. Dashed: tail crane. For removal, read from 90° to 0°. Loads exclude hook and rigging.
+Trait plein : grue principale. Pointillé : grue de queue (hors crochet et gréement).|Solid line: main crane. Dashed: tail crane (excluding hook and rigging).
+selon l'angle : 0° horizontal, 90° vertical|versus angle: 0° horizontal, 90° vertical
+Charge des deux grues selon l'angle|Load on both cranes versus angle
+Choisir la grue |Select crane 
+Valeur manquante ou négative : |Missing or negative value: 
+Valeur nulle non admise : |Zero value not allowed: 
+Les coefficients doivent être ≥ 1|Factors must be ≥ 1
+Brins porteurs : 1 ou 2|Load-bearing legs: 1 or 2
+d1 et d2 doivent être > 0|d1 and d2 must be > 0
+Il faut : point de queue < CdG < points principaux|Required: tail point < CoG < main points
+CALCUL INVALIDE : |INVALID CALCULATION: 
+NON CONFORME : |NOT COMPLIANT: 
+Critères calculés respectés. |Calculated criteria met. 
+Levage CRITIQUE : approbation requise|CRITICAL lift: approval required
+Levage critique|Critical lift
+Levage courant|Routine lift
+Poids majoré|Factored weight
+Charge brute au crochet|Gross hook load
+Grue principale|Main crane
+Grue de queue|Tail crane
+Élingue la plus chargée|Most loaded sling
+Angle élingue / verticale|Sling angle from vertical
+Pression au sol|Ground pressure
+Tensions élingues (avec DAF)|Sling tensions (with DAF)
+Charge max grue de queue|Max tail crane load
+Réaction stabilisateur|Outrigger reaction
+(estimée)|(estimated)
+Effort du vent sur la charge|Wind force on load
+Déviation due au vent|Deflection due to wind
+Tensions calculées en colonne verticale. La CMU inclut déjà le facteur de sécurité : saisir la CMU réduite si nœud coulant ou arête. La capacité doit venir de l'abaque pour la configuration exacte. Tourillons, palonnier et berceaux : calcul séparé.|Tensions calculated with the column vertical. WLL already includes the safety factor: enter the reduced WLL for choker hitch or sharp edges. Capacity must come from the load chart for the exact configuration. Trunnions, spreader and saddles: separate calculation.
+Portée principale|Main radius
+Capacité à cette portée|Capacity at this radius`;
+const pairs=s=>s.split('\n').map(l=>l.split('|'));
+const EXACT=new Map(pairs(EN)), PARTS=pairs(FR).sort((a,b)=>b[0].length-a[0].length);
+const lang=()=>save.lang=='en'?'en':'fr';
+function T(str){
+ if(lang()!='en')return str;
+ const k=str.trim(); if(!k)return str;
+ if(EXACT.has(k))return str.replace(k,()=>EXACT.get(k));
+ let out=str.replace(/^grue (\d+) t$/,'crane $1 t');
+ for(const [a,b] of PARTS)out=out.split(a).join(b);
+ return out.replace(/\b(Manille|Vent)\b(?!s| \/)/g,m=>m=='Vent'?'Wind':'Shackle');
+}
+function translate(){
+ const w=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
+ let n;while((n=w.nextNode())){
+  if(n.parentElement.closest('textarea,#lang'))continue;
+  if(n.nodeValue!==n._out)n._src=n.nodeValue;
+  const o=T(n._src); n._out=o; if(n.nodeValue!==o)n.nodeValue=o;
+ }
+ for(const el of document.querySelectorAll('.wrap [aria-label]')){
+  const c=el.getAttribute('aria-label'); if(c!==el._out)el._src=c;
+  const o=T(el._src); el._out=o; if(c!==o)el.setAttribute('aria-label',o);
+ }
+}
+const ST_EN=[
+['1. Study and preparation','Site visit, drawings and certified column weight, CoG position\nCalculation check of trunnions / lugs, including during upending\nGround study, buried services, drains; power lines and clearances\nApproved lifting plan; work permit and lifting permit\nValid certificates: cranes, slings, shackles, spreader; personnel competence\n⛔ Plan approval by the Appointed Person and the client'],
+['2. Making the process safe','Shutdown, depressurise, drain and lock out (LOTO) per isolation plan\nInstall blinds; decontaminate, steam / nitrogen, then ventilate\nAtmosphere test: O2, LEL, H2S, benzene\nPyrophoric iron sulphide risk: keep internals wet\nNORM survey if applicable\n⛔ Gas-free certificate signed by operations'],
+['3. Crane set-up','Barricade and exclude the area, remove non-essential personnel\nMats under outriggers, level, configuration matching the load chart\nDaily crane checks and rigging inspection\nTest anemometer, radios and safety devices (LMI)'],
+['4. Disconnection','Toolbox talk with roles and signals; one signaller only\nRemove piping, instruments, cables; secure or remove loose items\nWeigh or re-assess the weight if deposits are suspected\nHook up the main crane and apply the light tension defined in the plan\nLoosen anchor nuts only after hook-up\n⛔ Check: all connections and nuts released'],
+['5. Lifting','Lift 100 to 200 mm, stop, check LMI load, brakes, ground, slings, plumbness\nIf LMI load exceeds the forecast: set down and recalculate. Never pull a stuck load\nLift and move slowly, tag lines, nobody under the load\n⛔ Supervisor go-ahead after the trial lift'],
+['6. Upending and laying down','Hook up the tail crane before starting rotation\nSynchronised rotation led by one signaller, hoist ropes vertical (no side pull)\nMonitor both load indicators at each step\nLay on calculated saddles, chock and secure before unhooking'],
+['7. Close-out and emergency','Blank flanges, tag and transfer the column; remove barricades, hand back permits\nAnyone may call STOP: wind limit, storm, radio loss, anomaly, intrusion\nIn an emergency: make the load safe if possible, evacuate, alert site emergency services']];
+const HOR_EN='Check that the slings keep the equipment level (CoG position)\nMove with tag lines, without passing over live equipment\nSet down on saddles or truck, chock and secure before unhooking';
+const stDef=i=>lang()=='en'?(i==5&&type()!='col'?[ST_EN[5][0],HOR_EN]:ST_EN[i]):(i==5&&type()!='col'?[ST[5][0],HOR]:ST[i]);
+const mk=i=>(lang()=='en'?'en_m':'m')+i;
+function fillMS(){ST.forEach((_,i)=>{const [t,x]=stDef(i);document.querySelector(`label[for=m${i}]`).textContent=t;$('m'+i).value=save[mk(i)]??x})}
+function fillP(){P.forEach(([k,,d])=>{if(k!='date')$(k).value=T(String(save[k]??d))})}
+for(const g in F)$(g).innerHTML=F[g].map(([k,l,d])=>`<div><label for="${k}">${l}</label><input type="number" step="any" id="${k}" value="${esc(save[k]??d)}"></div>`).join('');
+$('g5').innerHTML=P.map(([k,l,d])=>`<div><label for="${k}">${l}</label><input type="${k=='date'?'date':'text'}" id="${k}" value="${esc(save[k]??d)}"></div>`).join('');
+$('ms').innerHTML=ST.map(([t,x],i)=>`<h3><label for="m${i}" style="color:inherit;font:inherit">${t}</label></h3><textarea id="m${i}" rows="7">${esc(save['m'+i]??x)}</textarea>`).join('');
+$('jsa').innerHTML=J.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');
+$('chk').innerHTML=CK.map((c,i)=>`<label style="color:inherit;font-size:15px;padding:5px 0"><input type="checkbox" id="c${i}" style="width:auto" ${save['c'+i]?'checked':''}> ${c}</label>`).join('');
+
+const A=[['aType','Type d\'équipement'],['aW','Poids de l\'équipement (t)',save.W??50],['aL','Longueur (ou hauteur de colonne) (m)',20],['aD','Largeur ou diamètre (m)',2.6],['aH','Hauteur propre, si horizontal ou caisson (m)',3],['aE','Élévation de la base / du support (m)',0.5],['aO','Obstacle : hauteur (m), 0 si aucun',3],['aOx','Obstacle : distance axe grue → face proche (m)',18],['aOw','Obstacle : largeur vue de côté (m)',3],['aR','Portée : axe grue → équipement (m)',14],['aJ','Extension de flèche (fléchette)','auto'],['aO2','Angle de la fléchette (°)','20']];
+const TYPES={col:'Colonne / réacteur vertical',hor:'Ballon / échangeur horizontal',box:'Caisson / pompe / module'};
+const SEL={aJ:[['auto','Automatique'],['0','Sans'],['7','7 m'],['14','14 m'],['21','21 m'],['28','28 m']],aO2:[['0','0°'],['20','20°'],['40','40°']]};
+$('ga').innerHTML=A.map(([k,l,d])=>`<div><label for="${k}">${l}</label>`+(SEL[k]?`<select id="${k}">${SEL[k].map(([a,b])=>`<option value="${a}" ${String(save[k]??d)==a?'selected':''}>${b}</option>`).join('')}</select>`:k=='aType'?`<select id="aType">${Object.entries(TYPES).map(([a,b])=>`<option value="${a}" ${save.aType==a?'selected':''}>${b}</option>`).join('')}</select>`:`<input type="number" step="any" id="${k}" value="${esc(save[k]??d)}">`)+'</div>').join('');
+const RAD=[6,8,10,12,14,18,22,26,30,36];
+// [classe t, capacités indicatives (t) selon RAD, grue+contrepoids t, moufle t, flèche max m]
+const CR=[[40,[19,14,10,8,6,3.5,2.2,1.4,0,0],40,0.4,38],[60,[30,23,17,13,10,6,4,2.8,2,0],60,0.6,45],[80,[39,30,24,18,14.5,9,6,4.3,3.2,2],72,0.8,52],[100,[48,38,30,24,19,12,8.5,6,4.5,3],85,1,58],[160,[75,62,50,40,33,23,16,12,9,6],110,1.3,65],[200,[105,88,75,64,56,42,31,24,19,13],130,1.5,70],[250,[140,118,100,88,78,60,46,36,29,21],156,1.8,72],[300,[165,140,122,108,95,72,55,44,36,25],190,2.2,78],[350,[190,165,140,120,105,80,63,50,40,30],220,2.5,80],[400,[215,188,163,143,125,96,78,63,51,39],260,3,82],[500,[270,230,200,175,152,118,95,77,63,48],300,4,84],[600,[325,285,250,220,195,155,125,100,82,63],380,5,90],[750,[400,350,300,265,235,185,150,122,100,76],450,6,96],[1000,[520,460,400,355,315,250,205,170,140,110],600,8,100],[1200,[620,550,490,435,385,310,255,215,180,145],720,10,104],[1600,[800,720,650,585,525,430,355,300,255,205],950,14,108]];
+const capAt=(t,r)=>{if(r>36)return 0;if(r<=6)return t[0];const i=RAD.findIndex(x=>x>=r),k=(r-RAD[i-1])/(RAD[i]-RAD[i-1]);return t[i-1]+k*(t[i]-t[i-1])};
+const up=(x,list)=>list.find(y=>y>=x)??Math.ceil(x/100)*100;
+// capacité max indicative sur fléchette (t) par classe, et réduction selon sa longueur
+const JMAX={40:4,60:6,80:8,100:10,160:14,200:17,250:20,300:25,350:30,400:40,500:50,600:65,750:80,1000:100,1200:125,1600:160},JK={7:1,14:.8,21:.65,28:.5};
+function geo(R,tip,top,J,off){
+ const dl=off*Math.PI/180, rho=Math.hypot(R,tip-3);
+ const Lm=-J*Math.cos(dl)+Math.sqrt(rho*rho-(J*Math.sin(dl))**2);
+ const th=Math.atan2(tip-3,R)+Math.atan2(J*Math.sin(dl),Lm+J*Math.cos(dl));
+ const xm=Lm*Math.cos(th), zm=3+Lm*Math.sin(th);
+ const x=top<=zm?(top-3)/Math.tan(th):xm+(top-zm)/Math.tan(th-dl);
+ return{Lm,ang:th*180/Math.PI,gap:R-x};
+}
+function evalCrane(c,p,R,J){
+ let cap=capAt(c[1],R); if(J)cap=Math.min(cap*.5,JMAX[c[0]])*JK[J];
+ cap=Math.floor(cap*10)/10;
+ const g=geo(R,p.tip,p.top,J,J?p.off:0), gross=p.Wc+p.rig+c[3]+(J?J*.08:0), u=cap>0?gross/cap*100:Infinity;
+ // hauteur de flèche au droit de la face proche de l'obstacle (marge 1 m)
+ const ox=p.ox+(R-p.R0), x=Math.max(ox,0), th=g.ang*Math.PI/180, xm=g.Lm*Math.cos(th), zm=3+g.Lm*Math.sin(th);
+ const zb=x<=xm||!J?3+x*Math.tan(th):zm+(x-xm)*(p.tip-zm)/(R-xm);
+ const hit=p.oh>0&&ox<R&&ox+p.ow>0&&zb<p.oh+1;
+ const why=hit?'flèche trop près de l\'obstacle':cap<=0?'hors portée':u>p.lim?'capacité insuffisante':!(g.Lm>0)||g.Lm>c[4]?'flèche trop courte':J&&g.Lm<15?'flèche principale trop courte pour une fléchette':g.ang>84?'flèche trop relevée':g.gap<p.need?'flèche trop proche de la charge':'';
+ return{c,cap,u,why,ok:!why,J,...g};
+}
+let choice=null, geoIssue='', obsIssue='';
+const type=()=>$('aType').value;
+const setv=(k,x)=>{$(k).value=x;save[k]=String(x)};
+function assist(apply){
+ const a={};for(const [k] of A.slice(1))if(!SEL[k])a[k]=$(k).value===''?NaN:+$(k).value;
+ const col=type()=='col';
+ if(!(a.aW>0&&a.aL>0&&a.aD>0&&a.aH>0&&a.aE>=0&&a.aO>=0&&a.aOx>=0&&a.aOw>=0&&a.aR>=3)){$('reco').innerHTML='<div class="verdict bad">Complétez les données (portée d\'au moins 3 m).</div>';$('cranes').innerHTML='';sketch(null);return false}
+ const cf=+$('cf').value||1.1,daf=+$('daf').value||1.1,lim=+$('lim').value||75;
+ const Wc=(a.aW+(+$('add').value||0))*cf, rig=Math.round(Math.max(.5,Wc*.027)*10)/10;
+ const d=col?a.aD/2:a.aL*.35, h=Math.round(Math.max(4,d*1.73)*10)/10;
+ const top=Math.max(a.aE,a.aO)+1+(col?a.aL:a.aH), tip=top+h+3, need=(col?a.aD:a.aL)/2+1;
+ const p={Wc,rig,tip,top,need,lim,off:+$('aO2').value,oh:a.aO,ox:a.aOx,ow:a.aOw,R0:a.aR};
+ const opts=$('aJ').value=='auto'?[0,7,14,21,28]:[+$('aJ').value];
+ const list=CR.map(c=>{const t=opts.map(J=>evalCrane(c,p,a.aR,J)), x=t.find(y=>y.ok)||t[0];
+  if(!x.ok)for(let R=3;R<=36&&!x.alt;R+=.5){const y=opts.map(J=>evalCrane(c,p,R,J)).find(y=>y.ok);if(y)x.alt='convient à '+f(R)+' m de portée'+(y.J?' avec fléchette '+y.J+' m':'')}
+  return x});
+ const best=list.find(x=>x.ok), sel=list.find(x=>x.c[0]==choice)||best||list[list.length-1];
+ geoIssue=sel.why.startsWith('flèche')||sel.why=='hors portée'?sel.why[0].toUpperCase()+sel.why.slice(1):'';
+ // grue de queue (colonne) : portée supposée 10 m
+ const tg=col?Wc*.45/.85+rig/2+1:0, tc=col?CR.find(c=>tg/capAt(c[1],10)*100<=lim):null;
+ const T=Wc*daf/2*Math.hypot(d,h)/h, wll=up(T,[5,8,10,16,20,25,30,40,50,60,80,100,125,150,200,250,300,400,500]), sh=up(T,[8.5,12,17,25,35,55,85,120,150,200,250,300,400,500]);
+ const react=(sel.c[2]+Wc+rig+sel.c[3])*(+$('pct').value||50)/100, soil=+$('soil').value||200, side=Math.ceil(Math.sqrt(react*9.81/soil)*2)/2;
+ const w=col?a.aD:a.aL;
+ obsIssue=!(a.aO>0)?'':a.aOx<4&&a.aOx+a.aOw>-5?'Obstacle dans l\'emprise de la grue':a.aO>a.aE&&a.aOx<a.aR+w/2+.5&&a.aOx+a.aOw>a.aR-w/2-.5?'Obstacle à l\'emplacement de l\'équipement':'';
+ sketch({a,col,sel,d,h,top,tip,off:p.off});
+ $('reco').innerHTML=(best?`<div class="verdict ok">Grue principale proposée : ${best.c[0]} t</div>`:'<div class="verdict bad">Aucune grue de la liste ne convient avec ces données. Réduire la portée, ou faire une étude spéciale (grue sur chenilles, levage en tandem).</div>')+
+ [['Grue affichée dans les calculs',sel.c[0]+' t'+(sel.ok?'':' (NE CONVIENT PAS)')],['Flèche principale estimée',sel.Lm>0?f(sel.Lm)+' m, angle '+f(sel.ang,0)+'°':'–'],['Extension de flèche',sel.J?sel.J+' m à '+p.off+'°':'sans'],['Distance flèche – axe de la charge',f(sel.gap)+' m (mini '+f(need)+' m)'],['Hauteur de tête de flèche',f(tip)+' m'],['Obstacle',!(a.aO>0)?'aucun':obsIssue||sel.why.includes('obstacle')?'CONFLIT':a.aOx>=a.aR?'au-delà de la charge : flèche non concernée':'sous la flèche : dégagement d\'au moins 1 m'],...(col?[['Grue de queue (à 10 m)',tc?tc[0]+' t':'étude spéciale']]:[]),['Élingues (2 brins porteurs)','CMU ≥ '+wll+' t chacune, longueur ≈ '+f(Math.hypot(d,h))+' m'],['Manilles','CMU ≥ '+sh+' t'],['Tapis sous stabilisateur',f(side)+' × '+f(side)+' m']].map(([l,x])=>`<div class="r"><span>${l}</span><b>${x}</b></div>`).join('')+(!col&&d>2?'<div class="note">Points de levage écartés : un palonnier peut être nécessaire, à dimensionner.</div>':'');
+ $('cranes').innerHTML='<tr><th>Grue</th><th>Capacité</th><th>Usage</th><th>Avis</th><th></th></tr>'+list.map(x=>`<tr><td>${x.c[0]} t</td><td>${f(x.cap)} t</td><td>${isFinite(x.u)?f(x.u,0)+' %':'–'}</td><td class="${x.ok?'ok':'bad'}">${x.ok?'convient'+(x.J?' avec fléchette '+x.J+' m':''):x.why+(x.alt?'<br><span class="note">'+x.alt+'</span>':'')}</td><td><button data-c="${x.c[0]}" aria-label="Choisir la grue ${x.c[0]} t" aria-pressed="${x===sel}">${x===sel?'✔':'Choisir'}</button></td></tr>`).join('');
+ if(apply){
+  const set={W:a.aW,hb:sel.c[3],rig:+(rig+sel.J*.08).toFixed(2),R:a.aR,cap:sel.cap,n:2,d1:+d.toFixed(2),d2:+d.toFixed(2),h,wll,sh,
+   a:+(a.aL*.9).toFixed(2),cg:+(a.aL*.5).toFixed(2),b:+(a.aL*.05).toFixed(2),e:+(a.aD/2).toFixed(2),rigT:+(rig/2+1).toFixed(1),capT:tc?Math.floor(capAt(tc[1],10)):$('capT').value,
+   crane:sel.c[2],react:0,mat:side*side,D:col?a.aD:a.aH,L:a.aL};
+  for(const k in set)setv(k,set[k]);
+  setv('grue','Grue mobile '+sel.c[0]+' t'+(sel.J?' + fléchette '+sel.J+' m':'')+' (pré-sélection)');setv('queue',col?(tc?'Grue mobile '+tc[0]+' t (pré-sélection)':'à étudier'):'Sans objet');
+  setv('projet','Démontage : '+TYPES[type()]);setv('tag','à préciser');
+  fillP();fillMS();
+  save.auto=1;store();
+ }
+ return true;
+}
+const HOR='Vérifier que les élingues gardent l\'équipement horizontal (position du CdG)\nDéplacer avec des cordes de guidage, sans passer au-dessus d\'équipements en service\nPoser sur berceaux ou camion, caler et arrimer avant de décrocher';
+$('cranes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;choice=+b.dataset.c;assist(true);calc()});
+
+const TABS=['Calculs','Plan de levage','Méthode','Risques','Check-list','Croquis'];
+TABS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.role='tab';b.onclick=()=>tab(i);$('nav').append(b)});
+function tab(i){[...$('nav').children].forEach((b,j)=>{b.setAttribute('aria-selected',i==j);$('s'+j).hidden=i!=j})}
+
+const ln=(x1,y1,x2,y2,c='var(--fg)',w=1.5,dash='')=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+const tx=(x,y,t,a='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}">${t}</text>`;
+const svg=(w,h,label,body)=>`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}" style="max-height:80vh">${body}</svg>`;
+function sketch(k){
+ if(!k||!(k.sel.Lm>0)){$('sk1').innerHTML=$('sk3').innerHTML='<p class="note">Croquis indisponible avec ces données.</p>';return}
+ const {a,col,sel,d,h,top,tip,off}=k, R=a.aR, w=col?a.aD:a.aL, H=col?a.aL:a.aH;
+ const ang=sel.ang*Math.PI/180, mx=sel.Lm*Math.cos(ang), mz=3+sel.Lm*Math.sin(ang);
+ const x0=-7, x1=Math.max(R+w/2,a.aO>0?a.aOx+a.aOw:0)+5, z1=Math.max(tip,mz)+3, sc=Math.min(340/(x1-x0),440/z1);
+ const W=380, G=z1*sc+10, X=x=>(W-(x1-x0)*sc)/2+(x-x0)*sc, Y=z=>G-z*sc;
+ const box=(x,z,bw,bh,c,fill='none',dash='')=>`<rect x="${X(x).toFixed(1)}" y="${Y(z+bh).toFixed(1)}" width="${(bw*sc).toFixed(1)}" height="${(bh*sc).toFixed(1)}" stroke="${c}" fill="${fill}" stroke-width="1.5" stroke-dasharray="${dash}"/>`;
+ let b=ln(0,G,W,G,'var(--mut)',2);
+ b+=box(-5,.8,7,1.6,'var(--acc)','var(--card)')+ln(X(-5),Y(.4),X(2),Y(.4),'var(--fg)',5);
+ b+=ln(X(0),Y(3),X(mx),Y(mz),'var(--acc)',5);
+ if(sel.J)b+=ln(X(mx),Y(mz),X(R),Y(tip),'var(--warn)',3);
+ b+=ln(X(R),Y(tip),X(R),Y(top+h),'var(--fg)',1.5)+ln(X(R),Y(top+h),X(R-d),Y(top))+ln(X(R),Y(top+h),X(R+d),Y(top));
+ b+=box(R-w/2,top-H,w,H,'var(--fg)','var(--line)');
+ if(a.aE>0)b+=box(R-w/2-.5,0,w+1,a.aE,'var(--mut)');
+ const oc=obsIssue||sel.why.includes('obstacle')?'var(--bad)':'var(--mut)';
+ if(a.aO>0){b+=box(a.aOx,0,a.aOw,a.aO,oc,'none','4 3')+tx(X(a.aOx+a.aOw/2),Y(a.aO)-5,'obstacle '+f(a.aO)+' m')+ln(X(0),G+38,X(a.aOx),G+38,oc)+ln(X(a.aOx),G+33,X(a.aOx),G+43,oc)+ln(X(0),G+33,X(0),G+43,oc)+tx(X(a.aOx/2),G+53,'obstacle à '+f(a.aOx)+' m')}
+ b+=ln(X(0),G+14,X(R),G+14,'var(--mut)')+ln(X(0),G+9,X(0),G+19,'var(--mut)')+ln(X(R),G+9,X(R),G+19,'var(--mut)')+tx(X(R/2),G+29,'portée '+f(R)+' m');
+ b+=ln(X(x1-1),Y(0),X(x1-1),Y(tip),'var(--mut)',1,'3 3')+ln(X(R),Y(tip),X(x1-1),Y(tip),'var(--mut)',1,'3 3');
+ b+=tx(X(x1-1),Y(tip)-5,f(tip)+' m','end')+tx(X(mx/2)-6,Y((3+mz)/2),f(sel.Lm)+' m','end')+tx(X(mx/2)-6,Y((3+mz)/2)+14,f(sel.ang,0)+'°','end');
+ if(sel.J)b+=tx(X((mx+R)/2),Y((mz+tip)/2)-8,'fléchette '+sel.J+' m');
+ b+=tx(X(R),Y(top-H/2)+4,f(a.aW)+' t')+tx(X(-3.5),Y(2.4)-6,'grue '+sel.c[0]+' t');
+ $('sk1').innerHTML=svg(W,G+60,'Élévation du levage',b)+(sel.ok?'':'<p class="bad">Configuration non conforme : '+sel.why+'.</p>');
+ // vue en plan : grue au centre, équipement à la portée
+ const ex=R+w/2+3, tail=col?R+10:0, span=Math.max(ex,tail,a.aO>0?a.aOx+a.aOw:0)+3, p=150/span, C=190, P=v=>C+v*p;
+ let q=`<circle cx="${C}" cy="${C}" r="${ex*p}" fill="none" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="6 4"/>`+tx(C,P(-ex)+16,'zone interdite, rayon '+f(ex)+' m');
+ q+=`<circle cx="${C}" cy="${C}" r="${R*p}" fill="none" stroke="var(--mut)" stroke-dasharray="2 4"/>`;
+ q+=`<rect x="${C-4*p}" y="${C-4*p}" width="${8*p}" height="${8*p}" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/>`+ln(C,C,P(R),C,'var(--acc)',3)+tx(C,P(4)+14,'grue '+sel.c[0]+' t')+tx(P(R/2),C-6,f(R)+' m');
+ q+=col?`<circle cx="${P(R)}" cy="${C}" r="${Math.max(4,w/2*p)}" fill="var(--line)" stroke="var(--fg)"/>`:`<rect x="${P(R-w/2)}" y="${C-Math.max(3,a.aD/2*p)}" width="${w*p}" height="${Math.max(6,a.aD*p)}" fill="var(--line)" stroke="var(--fg)"/>`;
+ q+=tx(P(R),C-Math.max(12,w/2*p+6),'équipement');
+ if(col){q+=`<rect x="${P(R)-a.aD*p/2}" y="${C}" width="${Math.max(5,a.aD*p)}" height="${a.aL*p*.5}" fill="none" stroke="var(--fg)" stroke-dasharray="4 3"/>`;
+  q+=`<rect x="${P(R+10)-3*p}" y="${C-3*p}" width="${6*p}" height="${6*p}" fill="var(--card)" stroke="var(--warn)" stroke-width="2"/>`+ln(P(R+10),C,P(R),C,'var(--warn)',2,'5 3')+tx(P(R+10),P(3)+16,'grue de queue')}
+ if(a.aO>0)q+=`<rect x="${P(a.aOx)}" y="${C-Math.max(5,1.5*p)}" width="${Math.max(3,a.aOw*p)}" height="${Math.max(10,3*p)}" fill="none" stroke="${oc}" stroke-width="2" stroke-dasharray="4 3"/>`+tx(P(a.aOx+a.aOw/2),C+Math.max(5,1.5*p)+28,'obstacle');
+ $('sk3').innerHTML=svg(380,380,'Implantation vue de dessus',q);
+}
+function upend(v,rows){
+ const e=v.e, L=$('aL').value*1||v.a/.9, D=v.D, sc=100/Math.max(L,1);
+ $('sk2').innerHTML=[0,45,90].map(t=>{const c=Math.cos(t*Math.PI/180),s=Math.sin(t*Math.PI/180),r=rows.find(x=>x.t==t);
+  const P=(x,y)=>[x*c-y*s, x*s+y*c];
+  const pts=[P(0,D/2),P(L,D/2),P(L,-D/2),P(0,-D/2)], main=P(v.a,0), tl=P(v.b,e);
+  const xs=pts.map(p=>p[0]), mid=(Math.min(...xs)+Math.max(...xs))/2, low=Math.min(...pts.map(p=>p[1]));
+  const X=x=>130+(x-mid)*sc, Y=z=>160-(z-low)*sc;
+  let b=`<polygon points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="var(--line)" stroke="var(--fg)"/>`+ln(0,161,260,161,'var(--mut)',2);
+  b+=ln(X(main[0]),Y(main[1]),X(main[0]),24,'var(--acc)',2)+tx(X(main[0]),18,f(r.m)+' t');
+  if(r.q>.05)b+=ln(X(tl[0]),Y(tl[1]),X(tl[0]),40,'var(--warn)',2,'5 3')+tx(X(tl[0]),35,f(r.q)+' t');
+  return `<div>${svg(260,180,'Retournement à '+t+' degrés',b+tx(130,176,t+'°'+(t==0?' : horizontal':t==90?' : vertical':'')))}</div>`}).join('')+'<p class="note">Trait plein : grue principale. Pointillé : grue de queue. Pour le démontage, lire de 90° vers 0°. Charges hors crochet et gréement.</p>';
+}
+let summary=[];
+const f=(x,d=1)=>x.toLocaleString(lang()=='en'?'en-GB':'fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+ const v={},errs=[];
+ for(const g in F)for(const [k,l] of F[g]){const s=$(k).value;v[k]=s===''?NaN:+s;if(!(v[k]>=0))errs.push('Valeur manquante ou négative : '+l)}
+ if(!errs.length){
+  for(const k of ['W','cap','capT','h','mat','soil','wll','sh','lim','vmax'])if(v[k]<=0)errs.push('Valeur nulle non admise : '+k);
+  if(v.cf<1||v.daf<1)errs.push('Les coefficients doivent être ≥ 1');
+  if(![1,2].includes(v.n))errs.push('Brins porteurs : 1 ou 2');
+  if(v.n==2&&!(v.d1>0&&v.d2>0))errs.push('d1 et d2 doivent être > 0');
+  if(type()=='col'&&!(v.b<v.cg&&v.cg<v.a))errs.push('Il faut : point de queue < CdG < points principaux');
+ }
+ if(errs.length){$('verdict').className='verdict bad';$('verdict').innerHTML=errs.map(esc).join('<br>');$('res').innerHTML=$('chart').innerHTML=$('tbl').innerHTML=$('plan').innerHTML='';summary=['CALCUL INVALIDE : '+errs.join(' ; ')];return}
+ const Wc=(v.W+v.add)*v.cf, gross=Wc+v.hb+v.rig, util=gross/v.cap*100;
+ // élingues : charge = colonne majorée x DAF
+ const Ws=Wc*v.daf;let T,ang;
+ if(v.n==1){T=[Ws];ang=[0]}else{const s=v.d1+v.d2;
+  T=[Ws*v.d2/s*Math.hypot(v.d1,v.h)/v.h,Ws*v.d1/s*Math.hypot(v.d2,v.h)/v.h];
+  ang=[v.d1,v.d2].map(d=>Math.atan(d/v.h)*180/Math.PI)}
+ const Tm=Math.max(...T),Am=Math.max(...ang);
+ // retournement
+ const col=type()=='col';$('cardT').hidden=$('cardC').hidden=$('cardS').hidden=!col;
+ const rows=[];for(let t=0;t<=90;t+=5){const c=Math.cos(t*Math.PI/180),s=Math.sin(t*Math.PI/180),xt=v.b*c-v.e*s,den=v.a*c-xt;
+  let m=den>1e-9?Wc*(v.cg*c-xt)/den:Wc;if(!col)m=Wc;rows.push({t,m,q:Wc-m})}
+ if(col)upend(v,rows);
+ const mainMax=Math.max(...rows.map(r=>r.m))+v.hb+v.rig, tailMax=col?Math.max(0,...rows.map(r=>r.q))+v.rigT:0;
+ const uT=tailMax/v.capT*100, uM=Math.max(util,mainMax/v.cap*100);
+ const react=v.react>0?v.react:(v.crane+gross)*v.pct/100, pres=react*9.81/v.mat;
+ const wind=0.5*1.25*v.v**2*1.0*v.D*v.L, defl=Math.atan(wind/(Wc*9810))*180/Math.PI;
+ const chk=[
+  ['Grue principale',uM,v.lim,f(uM)+' %'],['Grue de queue',uT,v.lim,f(uT)+' %'],
+  ['Élingue la plus chargée',Tm,v.wll,f(Tm)+' t / '+f(v.wll)+' t'],['Manille',Tm,v.sh,f(Tm)+' t / '+f(v.sh)+' t'],
+  ['Angle élingue / verticale',Am,60,f(Am)+'° (max 60°)'],['Pression au sol',pres,v.soil,f(pres,0)+' / '+f(v.soil,0)+' kPa'],['Vent',v.v,v.vmax,f(v.v)+' / '+f(v.vmax)+' m/s']];
+ if(!col)chk.splice(1,1);
+ const bad=chk.filter(c=>c[1]>c[2]);
+ if(geoIssue)bad.push([geoIssue]);
+ if(obsIssue)bad.push([obsIssue]);
+ const crit=v.W>=20||uM>75;
+ $('verdict').className='verdict '+(bad.length?'bad':'ok');
+ $('verdict').textContent=bad.length?'⛔ NON CONFORME : '+bad.map(c=>c[0]).join(', '):'✔ Critères calculés respectés. '+(crit?'Levage CRITIQUE : approbation requise':'Levage courant');
+ const lines=[['Poids majoré',f(Wc)+' t'],['Charge brute au crochet',f(gross)+' t'],
+  ...chk.map(c=>[c[0],c[3],c[1]>c[2]?'bad':c[1]>0.9*c[2]?'warn':'ok']),
+  ['Tensions élingues (avec DAF)',T.map(x=>f(x)+' t').join(' / ')],...(col?[['Charge max grue de queue',f(tailMax)+' t']]:[]),['Réaction stabilisateur'+(v.react>0?'':' (estimée)'),f(react)+' t'],['Effort du vent sur la charge',f(wind/1000,2)+' kN'],['Déviation due au vent',f(defl,2)+'°']];
+ $('res').innerHTML=lines.map(([l,x,c])=>`<div class="r"><span>${l}</span><b class="${c||''}">${x}</b></div>`).join('')+'<div class="note">Tensions calculées en colonne verticale. La CMU inclut déjà le facteur de sécurité : saisir la CMU réduite si nœud coulant ou arête. La capacité doit venir de l\'abaque pour la configuration exacte. Tourillons, palonnier et berceaux : calcul séparé.</div>';
+ const max=Math.max(Wc,1),X=t=>40+t/90*320,Y=m=>170-m/max*150;
+ const path=k=>rows.map((r,i)=>(i?'L':'M')+X(r.t).toFixed(1)+' '+Y(r[k]).toFixed(1)).join('');
+ $('chart').innerHTML=`<svg viewBox="0 0 380 210" width="100%" role="img" aria-label="Charge des deux grues selon l'angle">`+[0,.5,1].map(k=>`<line x1="40" x2="360" y1="${Y(k*max)}" y2="${Y(k*max)}" stroke="var(--line)"/><text x="34" y="${Y(k*max)+4}" text-anchor="end">${f(k*max,0)}</text>`).join('')+[0,30,60,90].map(t=>`<text x="${X(t)}" y="188" text-anchor="middle">${t}°</text>`).join('')+`<path d="${path('m')}" fill="none" stroke="var(--acc)" stroke-width="3"/><path d="${path('q')}" fill="none" stroke="var(--warn)" stroke-width="3" stroke-dasharray="6 3"/><text x="40" y="206">t selon l'angle : 0° horizontal, 90° vertical</text></svg><div class="note">Trait plein : grue principale. Pointillé : grue de queue (hors crochet et gréement).</div>`;
+ $('tbl').innerHTML='<tr><th>Angle</th><th>Principale (t)</th><th>Queue (t)</th></tr>'+rows.filter(r=>r.t%15==0).map(r=>`<tr><td>${r.t}°</td><td>${f(r.m)}</td><td>${f(r.q)}</td></tr>`).join('');
+ const info=P.map(([k,l])=>[l,$(k).value||'à renseigner']);
+ const data=[['Catégorie',crit?'Levage critique':'Levage courant'],['Portée principale',f(v.R)+' m'],['Capacité à cette portée',f(v.cap)+' t'],...lines.map(l=>[l[0],l[1]]),['Résultat',$('verdict').textContent]];
+ $('plan').innerHTML='<table>'+[...info,...data].map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')+'</table><h3>Approbations</h3><table><tr><th>Rôle</th><th>Nom</th><th>Signature / date</th></tr>'+['Préparé (Appointed Person)','Vérifié (ingénieur)','Approuvé (client)'].map(r=>`<tr><td>${r}</td><td>&nbsp;</td><td></td></tr>`).join('')+'</table>';
+ summary=[...info,...data].map(([a,b])=>a+' : '+b);
+}
+document.addEventListener('input',e=>{const t=e.target;if(!t.id||t.id=='out')return;save[/^m\d$/.test(t.id)?mk(+t.id[1]):t.id]=t.type=='checkbox'?t.checked:t.value;
+ if(t.id=='W')setv('aW',t.value);
+ const auto=A.some(x=>x[0]==t.id);
+ if(auto){choice=null;if(t.id=='aType'){delete save.m5;delete save.en_m5}}
+ assist(auto||['cf','daf','add','lim','pct','soil','W'].includes(t.id));store();calc()});
+$('copy').onclick=()=>{const en=lang()=='en';
+ const txt=[en?'LIFTING PLAN':'PLAN DE LEVAGE',...summary.map(l=>l.split(' : ').map(T).join(en?': ':' : ')),'',en?'METHOD STATEMENT':'MODE OPÉRATOIRE',...ST.map((s,i)=>stDef(i)[0]+'\n'+$('m'+i).value),'',en?'RISK ASSESSMENT':'ANALYSE DES RISQUES',...J.slice(1).map(r=>r.map(T).join(' | ')),'',en?'CHECKLIST':'CHECK-LIST',...CK.map((c,i)=>($('c'+i).checked?'[x] ':'[ ] ')+T(c))].join('\n');
+ const fb=()=>{const o=$('out');o.hidden=false;o.value=txt;o.select();$('msg').textContent='Sélectionnez puis copiez le texte.'};
+ try{navigator.clipboard.writeText(txt).then(()=>$('msg').textContent='Dossier copié.',fb)}catch(e){fb()}};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Confirmer : effacer mes saisies';return}try{localStorage.removeItem('levage')}catch(e){}
+ save={lang:save.lang};store();for(const g in F)F[g].forEach(([k,,d])=>$(k).value=d);$('date').value='';CK.forEach((c,i)=>$('c'+i).checked=false);armed=false;$('reset').textContent="Remettre l'exemple";A.slice(1).forEach(([k,,d])=>$(k).value=k=='aW'?50:d);$('aType').value='col';$('aJ').value='auto';$('aO2').value='20';choice=null;assist(true);fillP();fillMS();calc()};
+if(window.STANDALONE){$('print').hidden=false;$('print').onclick=()=>window.print()}
+function setLang(){
+ document.documentElement.lang=lang();$('lang').textContent=lang()=='en'?'🌐 Français':'🌐 English';
+ assist(false);fillP();fillMS();calc();translate();
+}
+$('lang').onclick=()=>{save.lang=lang()=='en'?'fr':'en';store();$('msg').textContent='';$('out').hidden=true;setLang()};
+new MutationObserver(translate).observe(document.querySelector('.wrap'),{subtree:true,childList:true,characterData:true});
+tab(0);assist(!save.auto);setLang();
+</script>
