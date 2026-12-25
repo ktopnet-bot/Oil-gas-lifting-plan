@@ -1,6 +1,6 @@
 # <img src="icon.svg" width="40" alt=""> Plan de levage pétrolier
 
-**Version 1.5.1** · Aide / Help : `aide.html`
+**Version 1.7.0** · Aide / Help : `aide.html`
 
 Application créée par **Kamel Nasralli**.
 

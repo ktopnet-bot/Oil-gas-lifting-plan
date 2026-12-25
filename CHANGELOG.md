@@ -1,5 +1,12 @@
 # Versions
 
+## 1.7.0
+- Dossier PDF HSE et QA/QC : garde, sommaire, ITP, registres, risques cotés, plan d'urgence, toolbox talk, rapport après levage
+- Le résultat signale un conflit possible avec l'obstacle pendant la rotation
+
+## 1.6.0
+- Simulation animée du retournement et du levage
+
 ## 1.5.1
 - Bouton Aide placé en haut, à côté de la langue
 

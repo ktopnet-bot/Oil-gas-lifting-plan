@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Kamel Nasralli">
-<meta name="version" content="1.5.1">
+<meta name="version" content="1.7.0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMwYjVkN2EiLz48ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTggNDMgTDQ1IDExIi8+PHBhdGggZD0iTTQ1IDExIFYzMSIvPjxwYXRoIGQ9Ik00NSAzMSBMMzkgMzkgSDUxIFoiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz48cmVjdCB4PSIzOCIgeT0iMzkiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2VmYjQ0ZCIvPjxwYXRoIGQ9Ik04IDQ1IEgzMCBWMzcgSDIwIEwxNiA0NSIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjEzIiBjeT0iNTEiIHI9IjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjUxIiByPSI0IiBmaWxsPSIjZmZmIi8+PC9zdmc+">
 <link rel="apple-touch-icon" href="icon.png">
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -92,11 +92,16 @@ svg text{fill:var(--mut);font:12px var(--body)}
 <div class="card"><h2>Vue en plan (implantation)</h2><div id="sk3"></div></div>
 <div class="card" id="cardS"><h2>Phases de retournement</h2><div id="sk2"></div></div>
 <p class="note">Croquis de principe établis à partir des données de l'assistant. Un équipement horizontal est dessiné dans l'axe de la flèche. L'obstacle est contrôlé seulement dans le plan du levage (axe grue → équipement), pas sur le trajet de rotation. Ce ne sont pas des plans d'exécution : positions, obstacles et réseaux à relever sur site.</p></section>
-<section id="s6" hidden><div class="card" id="help"><div id="help-fr" lang="fr"><h2>Aide</h2><p>Version 1.5.1 · Créée par Kamel Nasralli</p><h3>Démarrer</h3><ul><li>Choisissez la langue avec le bouton en haut.</li><li>Dans « Assistant : vos données », saisissez le type d'équipement, le poids, les dimensions, les élévations, l'obstacle et la portée.</li><li>Lisez la grue proposée et le bandeau : vert = critères calculés respectés, rouge = non conforme.</li><li>Remplacez la capacité de la grue par la valeur de l'abaque du constructeur.</li></ul><h3>Onglets</h3><ul><li>Calculs : grues, élingues, retournement, sol et vent.</li><li>Plan de levage : informations du chantier et récapitulatif.</li><li>Méthode : mode opératoire modifiable.</li><li>Risques : analyse des risques. Check-list : contrôles avant levage.</li><li>Croquis : vue de côté, vue en plan et retournement.</li></ul><h3>Obstacle</h3><ul><li>Hauteur 0 s'il n'y a pas d'obstacle.</li><li>La distance se mesure de l'axe de la grue à la face la plus proche.</li><li>Un seul obstacle est contrôlé, dans le plan du levage.</li></ul><h3>Note de calcul</h3><ul><li>Onglet « Note de calcul » : formules, valeurs et registre d'isolement, repris dans le PDF.</li><li>Une valeur saisie à la main est conservée ; la capacité d'abaque est redemandée si la grue ou la portée change.</li></ul><h3>Sauvegarde et impression</h3><ul><li>Les saisies restent dans votre navigateur.</li><li>« Copier le dossier complet » copie le texte du dossier.</li><li>« Aperçu PDF » affiche les pages du dossier dans la langue choisie. Vérifiez, puis « Télécharger le PDF » et imprimez depuis votre lecteur PDF.</li></ul><h3>Limites</h3><ul><li>Les capacités de grues, fléchettes comprises, sont indicatives : ce ne sont pas des abaques constructeur.</li><li>Centre de gravité supposé au milieu. Tourillons, palonnier et berceaux ne sont pas calculés.</li><li>Chaque levage doit être vérifié et approuvé par une personne compétente.</li></ul></div><div id="help-en" lang="en" hidden><h2>Help</h2><p>Version 1.5.1 · Created by Kamel Nasralli</p><h3>Getting started</h3><ul><li>Choose the language with the button at the top.</li><li>In "Assistant: your data", enter equipment type, weight, dimensions, elevations, obstacle and radius.</li><li>Read the proposed crane and the banner: green = calculated criteria met, red = not compliant.</li><li>Replace the crane capacity with the manufacturer's load chart value.</li></ul><h3>Tabs</h3><ul><li>Calculations: cranes, slings, upending, ground and wind.</li><li>Lifting plan: job information and summary.</li><li>Method: editable method statement.</li><li>Risks: job safety analysis. Checklist: pre-lift checks.</li><li>Sketches: side view, plan view and upending.</li></ul><h3>Obstacle</h3><ul><li>Height 0 if there is no obstacle.</li><li>Distance is measured from the crane axis to the nearest face.</li><li>Only one obstacle is checked, in the lifting plane.</li></ul><h3>Calculation note</h3><ul><li>"Calculation note" tab: formulas, values and isolation register, included in the PDF.</li><li>A manually entered value is kept; the chart capacity is requested again if the crane or radius changes.</li></ul><h3>Saving and printing</h3><ul><li>Your entries stay in your browser.</li><li>"Copy full file" copies the text of the file.</li><li>"PDF preview" shows the pages in the chosen language. Check them, then "Download PDF" and print from your PDF reader.</li></ul><h3>Limits</h3><ul><li>Crane capacities, jibs included, are indicative: they are not manufacturer load charts.</li><li>Centre of gravity assumed at mid-length. Trunnions, spreader and saddles are not calculated.</li><li>Every lift must be checked and approved by a competent person.</li></ul></div></div></section>
+<section id="s6" hidden><div class="card" id="help"><div id="help-fr" lang="fr"><h2>Aide</h2><p>Version 1.7.0 · Créée par Kamel Nasralli</p><h3>Démarrer</h3><ul><li>Choisissez la langue avec le bouton en haut.</li><li>Dans « Assistant : vos données », saisissez le type d'équipement, le poids, les dimensions, les élévations, l'obstacle et la portée.</li><li>Lisez la grue proposée et le bandeau : vert = critères calculés respectés, rouge = non conforme.</li><li>Remplacez la capacité de la grue par la valeur de l'abaque du constructeur.</li></ul><h3>Onglets</h3><ul><li>Calculs : grues, élingues, retournement, sol et vent.</li><li>Plan de levage : informations du chantier et récapitulatif.</li><li>Méthode : mode opératoire modifiable.</li><li>Risques : analyse des risques. Check-list : contrôles avant levage.</li><li>Croquis : vue de côté, vue en plan et retournement.</li><li>Simulation : « Lancer » ou déplacer le curseur pour voir les charges évoluer.</li></ul><h3>Obstacle</h3><ul><li>Hauteur 0 s'il n'y a pas d'obstacle.</li><li>La distance se mesure de l'axe de la grue à la face la plus proche.</li><li>Un seul obstacle est contrôlé, dans le plan du levage.</li></ul><h3>Note de calcul</h3><ul><li>Onglet « Note de calcul » : formules, valeurs et registre d'isolement, repris dans le PDF.</li><li>Une valeur saisie à la main est conservée ; la capacité d'abaque est redemandée si la grue ou la portée change.</li></ul><h3>Sauvegarde et impression</h3><ul><li>Les saisies restent dans votre navigateur.</li><li>« Copier le dossier complet » copie le texte du dossier.</li><li>« Aperçu PDF » affiche les pages du dossier dans la langue choisie. Vérifiez, puis « Télécharger le PDF » et imprimez depuis votre lecteur PDF.</li></ul><h3>Limites</h3><ul><li>Les capacités de grues, fléchettes comprises, sont indicatives : ce ne sont pas des abaques constructeur.</li><li>Centre de gravité supposé au milieu. Tourillons, palonnier et berceaux ne sont pas calculés.</li><li>Chaque levage doit être vérifié et approuvé par une personne compétente.</li></ul></div><div id="help-en" lang="en" hidden><h2>Help</h2><p>Version 1.7.0 · Created by Kamel Nasralli</p><h3>Getting started</h3><ul><li>Choose the language with the button at the top.</li><li>In "Assistant: your data", enter equipment type, weight, dimensions, elevations, obstacle and radius.</li><li>Read the proposed crane and the banner: green = calculated criteria met, red = not compliant.</li><li>Replace the crane capacity with the manufacturer's load chart value.</li></ul><h3>Tabs</h3><ul><li>Calculations: cranes, slings, upending, ground and wind.</li><li>Lifting plan: job information and summary.</li><li>Method: editable method statement.</li><li>Risks: job safety analysis. Checklist: pre-lift checks.</li><li>Sketches: side view, plan view and upending.</li><li>Simulation: press "Play" or drag the slider to see the loads change.</li></ul><h3>Obstacle</h3><ul><li>Height 0 if there is no obstacle.</li><li>Distance is measured from the crane axis to the nearest face.</li><li>Only one obstacle is checked, in the lifting plane.</li></ul><h3>Calculation note</h3><ul><li>"Calculation note" tab: formulas, values and isolation register, included in the PDF.</li><li>A manually entered value is kept; the chart capacity is requested again if the crane or radius changes.</li></ul><h3>Saving and printing</h3><ul><li>Your entries stay in your browser.</li><li>"Copy full file" copies the text of the file.</li><li>"PDF preview" shows the pages in the chosen language. Check them, then "Download PDF" and print from your PDF reader.</li></ul><h3>Limits</h3><ul><li>Crane capacities, jibs included, are indicative: they are not manufacturer load charts.</li><li>Centre of gravity assumed at mid-length. Trunnions, spreader and saddles are not calculated.</li><li>Every lift must be checked and approved by a competent person.</li></ul></div></div></section>
 <section id="s7" hidden><div class="card"><h2 id="noteT"></h2><div id="note"></div></div>
 <div class="card"><h2 id="isoT"></h2><p class="note" id="isoH"></p><textarea id="iso" rows="8" aria-labelledby="isoT"></textarea></div></section>
+<section id="s8" hidden><div class="card"><h2 id="simT"></h2>
+<div class="f"><div><label for="simDir" id="simDirL"></label><select id="simDir"><option value="down"></option><option value="up"></option></select></div></div>
+<label for="simPos" style="margin-top:8px"><span id="simPosL"></span> : <b id="simV"></b></label><input type="range" id="simPos" min="0" max="100" step="any" value="100" style="padding:0">
+<button type="button" class="main" id="simPlay" style="margin-top:8px"></button>
+<div id="simsvg"></div><div id="simR"></div><p class="note" id="simN"></p></div></section>
 <div class="noprint"><button class="main" id="pdf2" type="button">👁 Aperçu PDF</button> <button id="copy">Copier le dossier complet</button> <button id="print" hidden>Imprimer / PDF</button> <button id="reset">Remettre l'exemple</button> <span id="msg" role="status" class="note"></span><textarea id="out" hidden aria-label="Dossier à copier"></textarea></div>
-<p class="note"><span>Application créée par Kamel Nasralli</span> · <span>Version 1.5.1</span></p>
+<p class="note"><span>Application créée par Kamel Nasralli</span> · <span>Version 1.7.0</span></p>
 </div>
 <script>!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
 /*! *****************************************************************************
@@ -121,7 +126,7 @@ const F={g1:[['W','Poids net équipement (t)',50],['add','Ajouts : internes, cal
 g2:[['daf','Coefficient dynamique (DAF)',1.10],['n','Brins porteurs retenus (max 2)',2],['d1','Distance horizontale CdG → point 1 (m)',1.3],['d2','Distance horizontale CdG → point 2 (m)',1.3],['h','Hauteur crochet au-dessus des points (m)',4],['wll','CMU de chaque élingue, mode utilisé (t)',40],['sh','CMU de chaque manille (t)',55]],
 g3:[['a','Position points principaux (m)',18],['cg','Position centre de gravité (m)',10],['b','Position point de queue (m)',1],['e','Déport radial point de queue (m)',1.3],['rigT','Crochet + gréement de queue (t)',1.2],['capT','Capacité grue de queue (t)',40]],
 g4:[['crane','Grue + contrepoids (t)',156],['pct','Part sur le stabilisateur le plus chargé (%)',50],['react','Réaction constructeur (t), 0 = estimer',0],['mat','Surface du tapis de répartition (m²)',6.25],['soil','Pression admissible du sol (kPa)',200],['D','Diamètre ou hauteur exposée au vent (m)',2.6],['L','Longueur exposée au vent (m)',20],['v','Vent mesuré, rafales (m/s)',6],['vmax','Vent limite (abaque / étude) (m/s)',9]]};
-const P=[['projet','Projet / unité','Démontage stripper – unité (à préciser)'],['tag','Repère équipement','C-xxx (stripper)'],['date','Date prévue',''],['lieu','Lieu','Raffinerie / site (à préciser)'],['grue','Grue principale','Grue mobile 250 t (exemple)'],['queue','Grue de queue','Grue mobile 90 t (exemple)'],['ap','Appointed Person / concepteur',''],['sup','Superviseur levage',''],['op','Grutier(s)',''],['rg','Élingueur / chef de manœuvre',''],['radio','Canal radio','']];
+const P=[['projet','Projet / unité','Démontage stripper – unité (à préciser)'],['tag','Repère équipement','C-xxx (stripper)'],['date','Date prévue',''],['lieu','Lieu','Raffinerie / site (à préciser)'],['grue','Grue principale','Grue mobile 250 t (exemple)'],['queue','Grue de queue','Grue mobile 90 t (exemple)'],['ap','Appointed Person / concepteur',''],['sup','Superviseur levage',''],['op','Grutier(s)',''],['rg','Élingueur / chef de manœuvre',''],['radio','Canal radio',''],['doc','N° document','PL-001'],['rev','Révision','A'],['client','Client',''],['ptw','N° permis',''],['hse','Responsable HSE',''],['qc','Inspecteur QA/QC',''],['urg','N° d\'urgence du site','']];
 const ST=[
 ['1. Étude et préparation','Visite du site, plans et poids certifiés de la colonne, position du CdG\nVérification par calcul des tourillons / oreilles, y compris pendant le retournement\nÉtude de sol, réseaux enterrés, caniveaux ; lignes électriques et encombrements\nPlan de levage approuvé ; permis de travail et permis de levage\nCertificats valides : grues, élingues, manilles, palonnier ; aptitudes du personnel\n⛔ Approbation du plan par l\'Appointed Person et le client'],
 ['2. Mise en sécurité du procédé','Arrêt, dépressurisation, vidange et consignation (LOTO) selon le plan d\'isolement\nPose des joints pleins ; décontamination, vapeur / azote, puis ventilation\nTest atmosphère : O2, LIE, H2S, benzène\nRisque de sulfure de fer pyrophorique : garder les internes humides\nContrôle NORM si applicable\n⛔ Certificat de dégazage signé par l\'exploitation'],
@@ -146,6 +151,13 @@ Méthode|Method
 Risques|Risks
 Croquis|Sketches
 Aide|Help
+N° document|Document No.
+Révision|Revision
+Client|Client
+N° permis|Permit No.
+Responsable HSE|HSE manager
+Inspecteur QA/QC|QA/QC inspector
+N° d'urgence du site|Site emergency number
 Note de calcul|Calculation note
 👁 Aperçu PDF|👁 PDF preview
 Imprimer l'aperçu|Print preview
@@ -414,6 +426,7 @@ Effort du vent sur la charge|Wind force on load
 Déviation due au vent|Deflection due to wind
 Tensions calculées en colonne verticale. La CMU inclut déjà le facteur de sécurité : saisir la CMU réduite si nœud coulant ou arête. La capacité doit venir de l'abaque pour la configuration exacte. Tourillons, palonnier et berceaux : calcul séparé.|Tensions calculated with the column vertical. WLL already includes the safety factor: enter the reduced WLL for choker hitch or sharp edges. Capacity must come from the load chart for the exact configuration. Trunnions, spreader and saddles: separate calculation.
 Portée principale|Main radius
+ ⚠ Conflit possible avec l'obstacle pendant la rotation (voir Simulation)| ⚠ Possible obstacle clash during rotation (see Simulation)
 Capacité à cette portée|Capacity at this radius`;
 const pairs=s=>s.split('\n').map(l=>l.split('|'));
 const EXACT=new Map(pairs(EN)), PARTS=pairs(FR).sort((a,b)=>b[0].length-a[0].length);
@@ -429,7 +442,7 @@ function T(str){
 function translate(){
  const w=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
  let n;while((n=w.nextNode())){
-  if(n.parentElement.closest('textarea,#lang,#help'))continue;
+  if(n.parentElement.closest('textarea,#lang,#help,#s8'))continue;
   if(n.nodeValue!==n._out)n._src=n.nodeValue;
   const o=T(n._src); n._out=o; if(n.nodeValue!==o)n.nodeValue=o;
  }
@@ -591,14 +604,104 @@ function fillExtra(){
  $('isoH').textContent=Lg('Une ligne par piquage : repère ; DN ; fluide ; joint plein ; visa. La liste proposée est un exemple à adapter au P&ID.','One line per nozzle: tag ; DN ; service ; blind ; initials. The list is an example to adapt to the P&ID.');
  $('noteT').textContent=Lg('Note de calcul','Calculation note');
  $('auto').textContent=Lg('Revenir aux valeurs automatiques','Restore automatic values');
+ renderRisk();
  $('iso').value=save.iso??ISO[lang()=='en'?1:0];
 }
 $('gE').innerHTML=EST.map(([k,,,d])=>`<div><label for="${k}"></label><input type="number" min="0" step="any" id="${k}" value="${esc(save[k]??d)}"></div>`).join('');
+$('simPlay').onclick=simPlay;$('simPos').oninput=()=>{simStop();simDraw()};$('simDir').onchange=()=>{simStop();$('simPos').value=$('simDir').value=='down'?100:0;simDraw()};
 $('auto').onclick=()=>{save.man={};assist(true);store();calc()};
-const TABS=['Calculs','Plan de levage','Méthode','Risques','Check-list','Croquis','Aide','Note de calcul'];
+// ---- v1.6 : simulation animée ----
+let SIM=null, simRAF=0, simT0=0;
+const simStop=()=>{cancelAnimationFrame(simRAF);simRAF=0;simLabels()};
+function simLabels(){
+ $('simT').textContent=Lg('Simulation du levage','Lift simulation');
+ $('simPlay').textContent=simRAF?Lg('⏸ Pause','⏸ Pause'):Lg('▶ Lancer','▶ Play');
+ $('simDirL').textContent=Lg('Sens','Direction');
+ $('simDir').options[0].textContent=Lg('Démontage (90° → 0°)','Removal (90° → 0°)');
+ $('simDir').options[1].textContent=Lg('Montage (0° → 90°)','Erection (0° → 90°)');
+ $('simDir').parentElement.hidden=!(SIM&&SIM.col);
+ $('simPosL').textContent=SIM&&SIM.col?Lg('Inclinaison de la colonne','Column angle'):Lg('Avancement du levage','Lift progress');
+ $('simN').textContent=Lg('Simulation statique de principe : sans effet dynamique ni vent. Capacités supposées constantes. En réalité la portée de la grue de queue varie : vérifier son abaque sur tout le trajet.','Schematic static simulation: no dynamic or wind effects. Capacities assumed constant. In reality the tail crane radius changes: check its load chart along the whole path.');
+}
+// conflit colonne ou flèche de queue / obstacle, dans le plan du dessin
+function simHit(s,th){
+ const {v,col,a}=s; if(!col||!(a.aO>0))return false;
+ const c=Math.cos(th), sn=Math.sin(th), h0=v.b+1+a.aD/2, zT=h0+(v.a-v.b)*sn+v.e*c, P=(u,r)=>[(u-v.a)*c-r*sn, zT+(u-v.a)*sn+r*c];
+ const x2=v.R-a.aOx, x1=x2-a.aOw, Q=P(v.b,v.e), tipT=Math.max(Q[1]+Math.max(3,v.h)+3,(h0+(v.a-v.b)+Math.max(3,v.h)+4)*.6), base=-(v.a-v.b)-9;
+ const inside=p=>p[0]>=x1&&p[0]<=x2&&p[1]<=a.aO;
+ for(let i=0;i<=100;i++){const k=i/100; if(inside(P(k*a.aL,a.aD/2))||inside(P(k*a.aL,-a.aD/2))||inside([base+(Q[0]-base)*k,3+(tipT-3)*k]))return true}
+ return false;
+}
+function simDraw(){
+ const s=SIM; if(!s){$('simsvg').innerHTML='<p class="bad">'+Lg('Corriger les données pour lancer la simulation.','Fix the data to run the simulation.')+'</p>';$('simR').innerHTML='';return}
+ const {v,Wc,col,a}=s, k=+$('simPos').value/100;
+ const L=a.aL, D=col?a.aD:a.aH, wd=col?a.aL:a.aD<a.aL?a.aL:a.aD;
+ const h0=v.b+1+D/2, R=v.R, slg=Math.max(3,v.h);
+ const zTmax=h0+(v.a-v.b)+slg+4, top=Math.max(a.aE,a.aO)+1, zEnd=top+D+slg;
+ const tip=col?zTmax:Math.max(zEnd+4,8);
+ const tailBase=col?-(v.a-v.b)-9:0;
+ const xmin=col?tailBase-5:-wd/2-3, xmax=R+6, sc=Math.min(360/(xmax-xmin),330/(tip+2));
+ const W=380, G=(tip+2)*sc+20, X=x=>10+(360-(xmax-xmin)*sc)/2+(x-xmin)*sc, Y=z=>G-z*sc;
+ const poly=(pts,fill,stroke)=>`<polygon points="${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+ const boom=(bx,tx_,tz,c)=>ln(X(bx),Y(3),X(tx_),Y(tz),c,5)+ln(X(bx),Y(3),X(tx_),Y(tz),'var(--card)',1,'4 4')+poly([[bx-3,.6],[bx+3,.6],[bx+3,2.4],[bx-3,2.4]],'var(--card)',c)+ln(X(bx-3.5),Y(.3),X(bx+3.5),Y(.3),'var(--fg)',4);
+ const tag=(x,y,t,c)=>{const w=t.length*7+10;x=Math.min(Math.max(x,w/2+2),W-w/2-2);return`<rect x="${x-w/2}" y="${y-12}" width="${w}" height="17" rx="3" fill="var(--card)" stroke="${c}"/><text x="${x}" y="${y+1}" text-anchor="middle" style="fill:${c};font-weight:700">${t}</text>`};
+ let b=ln(0,G,W,G,'var(--mut)',2);
+ const hits=[];for(let d=0;d<=90;d++)if(simHit(s,d*Math.PI/180))hits.push(d);
+ if(a.aO>0){const x2=R-a.aOx,x1=x2-a.aOw,now=col&&simHit(s,k*Math.PI/2);b+=poly([[x1,0],[x2,0],[x2,a.aO],[x1,a.aO]],'none',now?'var(--bad)':'var(--mut)')+tx(X((x1+x2)/2),Y(a.aO)-4,'Obstacle')}
+ let m,q,phase,u1,u2=null;
+ if(col){
+  const th=k*Math.PI/2, c=Math.cos(th), sn=Math.sin(th);
+  const zT=h0+(v.a-v.b)*sn+v.e*c, P=(u,r)=>[(u-v.a)*c-r*sn, zT+(u-v.a)*sn+r*c];
+  const xt=v.b*c-v.e*sn, den=v.a*c-xt; m=den>1e-9?Wc*(v.cg*c-xt)/den:Wc; q=Wc-m;
+  const T=P(v.a,0), Q=P(v.b,v.e), C=P(v.cg,0), tipT=Math.max(Q[1]+slg+3,tip*.6);
+  u1=(m+v.hb+v.rig)/v.cap*100; u2=(q+v.rigT)/v.capT*100;
+  b+=boom(R,0,tip,'var(--acc)')+boom(tailBase,Q[0],tipT,'var(--warn)');
+  b+=poly([P(0,D/2),P(L,D/2),P(L,-D/2),P(0,-D/2)],'var(--line)','var(--fg)');
+  b+=ln(X(0),Y(tip),X(T[0]),Y(T[1]),'var(--fg)',1.5)+ln(X(Q[0]),Y(tipT),X(Q[0]),Y(Q[1]),'var(--fg)',1.5);
+  b+=`<circle cx="${X(T[0])}" cy="${Y(T[1])}" r="4" fill="var(--acc)"/><circle cx="${X(Q[0])}" cy="${Y(Q[1])}" r="4" fill="var(--warn)"/><circle cx="${X(C[0])}" cy="${Y(C[1])}" r="5" fill="var(--card)" stroke="var(--bad)" stroke-width="2"/>`;
+  b+=arrow(X(C[0]),Y(C[1])+5,X(C[0]),Y(C[1])+38,'var(--bad)')+tag(X(C[0])+34,Y(C[1])+34,'Pm '+f(Wc)+' t','var(--bad)');
+  b+=tag(X(0)+40,Y((tip+T[1])/2),'F1 '+f(m)+' t','var(--acc)')+tag(X(Q[0])-36,Y((tipT+Q[1])/2),'F2 '+f(q)+' t','var(--warn)');
+  phase=k>.98?Lg('Colonne verticale : grue principale seule','Column vertical: main crane only'):k<.02?Lg('Colonne horizontale : charge partagée','Column horizontal: shared load'):Lg('Retournement à deux grues : ','Two-crane upending: ')+f(k*90,0)+'°';
+ }else{
+  const z=a.aE+(top-a.aE)*k, hz=z+D+slg, d=col?0:v.d1; m=Wc; q=0;
+  u1=(m+v.hb+v.rig)/v.cap*100;
+  b+=boom(R,0,tip,'var(--acc)')+poly([[-wd/2-.4,0],[wd/2+.4,0],[wd/2+.4,a.aE],[-wd/2-.4,a.aE]],'none','var(--mut)');
+  b+=poly([[-wd/2,z],[wd/2,z],[wd/2,z+D],[-wd/2,z+D]],'var(--line)','var(--fg)')+ln(X(0),Y(tip),X(0),Y(hz))+ln(X(0),Y(hz),X(-d),Y(z+D))+ln(X(0),Y(hz),X(d),Y(z+D));
+  b+=tag(X(0)-44,Y((tip+hz)/2),'F1 '+f(m)+' t','var(--acc)');
+  phase=k<.02?Lg('Charge sur son support','Load on its support'):k>.98?Lg('Hauteur de franchissement atteinte','Clearance height reached'):Lg('Levage en cours','Lifting');
+ }
+ $('simsvg').innerHTML=svg(W,G+8,Lg('Simulation','Simulation'),b);
+ const row=(l,u)=>`<div class="r"><span>${l}</span><b class="${u>v.lim?'bad':u>.9*v.lim?'warn':'ok'}">${f(u)} % / ${f(v.lim,0)} %</b></div>`;
+ $('simR').innerHTML=`<div class="r"><span>${Lg('Phase','Phase')}</span><b>${phase}</b></div>`+row(Lg('F1 · grue principale (crochet et gréement compris)','F1 · main crane (incl. hook and rigging)'),u1)+(u2===null?'':row(Lg('F2 · grue de queue (crochet et gréement compris)','F2 · tail crane (incl. hook and rigging)'),u2));
+ if(hits.length)$('simR').innerHTML=`<p class="bad"><b>⛔ ${Lg('Conflit possible avec l\'obstacle entre '+hits[0]+'° et '+hits[hits.length-1]+'°. Vérifier sur site la position de l\'obstacle et de la grue de queue.','Possible clash with the obstacle between '+hits[0]+'° and '+hits[hits.length-1]+'°. Check the obstacle and tail crane positions on site.')}</b></p>`+$('simR').innerHTML;
+ $('simV').textContent=col?f(k*90,0)+'°':f(k*100,0)+' %';
+}
+function simStep(t){
+ const down=SIM&&SIM.col&&$('simDir').value=='down';
+ const dt=simT0?(t-simT0)/1000:0;simT0=t;
+ let p=+$('simPos').value+(down?-1:1)*dt*100/14;
+ p=Math.min(100,Math.max(0,p));$('simPos').value=p;simDraw();
+ if(!SIM||$('s8').hidden||p==(down?0:100))return simStop();
+ simRAF=requestAnimationFrame(simStep);
+}
+function simPlay(){
+ if(simRAF)return simStop();
+ if(!SIM)return;
+ const down=SIM.col&&$('simDir').value=='down', p=+$('simPos').value;
+ if(down&&p<=0)$('simPos').value=100; if(!down&&p>=100)$('simPos').value=0;
+ simT0=0;simRAF=requestAnimationFrame(simStep);simLabels();
+}
+function simSet(data){
+ const kind=data&&data.col;
+ if(simRAF)simStop();
+ if(!SIM||SIM.col!==kind)$('simPos').value=kind&&$('simDir').value=='down'?100:0;
+ SIM=data;simLabels();simDraw();
+}
+const TABS=['Calculs','Plan de levage','Méthode','Risques','Check-list','Croquis','Aide','Note de calcul','Simulation'];
 TABS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.role='tab';b.onclick=()=>tab(i);$('nav').append(b)});
 // l'aide est en haut, à côté de la langue
 const BT=[...$('nav').children];BT[6].id='helpBtn';$('topbar').prepend(BT[6]);BT[6].addEventListener('click',()=>$('s6').scrollIntoView());
+$('nav').insertBefore(BT[8],BT[7]);
 function tab(i){(typeof BT=='undefined'?[...$('nav').children]:BT).forEach((b,j)=>{b.setAttribute('aria-selected',i==j);$('s'+j).hidden=i!=j})}
 
 const ln=(x1,y1,x2,y2,c='var(--fg)',w=1.5,dash='')=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
@@ -701,7 +804,7 @@ function calc(){
   if(v.n==2&&!(v.d1>0&&v.d2>0))errs.push('d1 et d2 doivent être > 0');
   if(type()=='col'&&!(v.b<v.cg&&v.cg<v.a))errs.push('Il faut : point de queue < CdG < points principaux');
  }
- if(errs.length){$('verdict').className='verdict bad';$('verdict').innerHTML=errs.map(esc).join('<br>');$('res').innerHTML=$('chart').innerHTML=$('tbl').innerHTML=$('plan').innerHTML='';summary=['CALCUL INVALIDE : '+errs.join(' ; ')];NOTE=[];renderNote();showWeight();return}
+ if(errs.length){$('verdict').className='verdict bad';$('verdict').innerHTML=errs.map(esc).join('<br>');$('res').innerHTML=$('chart').innerHTML=$('tbl').innerHTML=$('plan').innerHTML='';summary=['CALCUL INVALIDE : '+errs.join(' ; ')];NOTE=[];renderNote();showWeight();simSet(null);return}
  const Wc=(v.W+v.add)*v.cf, gross=Wc+v.hb+v.rig, util=gross/v.cap*100;
  // élingues : charge = colonne majorée x DAF
  const Ws=Wc*v.daf;let T,ang;
@@ -729,6 +832,8 @@ function calc(){
  const crit=v.W>=20||uM>75||col;
  $('verdict').className='verdict '+(bad.length?'bad':'ok');
  $('verdict').textContent=bad.length?'⛔ NON CONFORME : '+bad.map(c=>c[0]).join(', '):'✔ Critères calculés respectés. '+(crit?'Levage CRITIQUE : approbation requise':'Levage courant');
+ if(col){const ob=Object.fromEntries(['aL','aD','aH','aE','aO','aOx','aOw'].map(i=>[i,+$(i).value||0]));
+  for(let d=0;d<=90;d++)if(simHit({v,col,a:ob},d*Math.PI/180)){$('verdict').textContent=$('verdict').textContent.replace('✔','⚠')+' ⚠ Conflit possible avec l\'obstacle pendant la rotation (voir Simulation)';$('verdict').className='verdict bad';break}}
  const lines=[['Poids majoré',f(Wc)+' t'],['Charge brute au crochet',f(gross)+' t'],
   ...chk.map(c=>[c[0],c[3],c[1]>c[2]?'bad':c[1]>0.9*c[2]?'warn':'ok']),
   ['Tensions élingues (avec DAF)',T.map(x=>f(x)+' t').join(' / ')],...(col?[['Charge max grue de queue',f(tailMax)+' t']]:[]),['Réaction stabilisateur'+(v.react>0?'':' (estimée)'),f(react)+' t'],['Effort du vent sur la charge',f(wind/1000,2)+' kN'],['Déviation due au vent',f(defl,2)+'°']];
@@ -741,9 +846,10 @@ function calc(){
  const data=[['Catégorie',crit?'Levage critique':'Levage courant'],['Portée principale',f(v.R)+' m'],['Capacité à cette portée',f(v.cap)+' t'],...lines.map(l=>[l[0],l[1]]),['Résultat',$('verdict').textContent]];
  $('plan').innerHTML='<table>'+[...info,...data].map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')+'</table><h3>Approbations</h3><table><tr><th>Rôle</th><th>Nom</th><th>Signature / date</th></tr>'+['Préparé (Appointed Person)','Vérifié (ingénieur)','Approuvé (client)'].map(r=>`<tr><td>${r}</td><td>&nbsp;</td><td></td></tr>`).join('')+'</table>';
  summary=[...info,...data].map(([a,b])=>a+' : '+b);
+ simSet({v,Wc,col,a:Object.fromEntries(['aL','aD','aH','aE','aO','aOx','aOw'].map(i=>[i,+$(i).value||0]))});
  showWeight();buildNote(v,{Wc,gross,uM,uT,T,ang,rows,tailMax,react,pres,wind,col});
 }
-document.addEventListener('input',e=>{const t=e.target;if(!t.id||t.id=='out')return;save[/^m\d$/.test(t.id)?mk(+t.id[1]):t.id]=t.type=='checkbox'?t.checked:t.value;
+document.addEventListener('input',e=>{const t=e.target;if(!t.id||t.id=='out'||t.id.startsWith('sim'))return;save[/^m\d$/.test(t.id)?mk(+t.id[1]):t.id]=t.type=='checkbox'?t.checked:t.value;
  if(t.id=='W')setv('aW',t.value);
  const auto=A.some(x=>x[0]==t.id);
  if(t.id!='W'&&Object.values(F).flat().some(x=>x[0]==t.id))(save.man=save.man||{})[t.id]=craneRef||'1';
@@ -751,7 +857,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.id||t.id=='out')ret
  if(auto){choice=null;if(t.id=='aType'){delete save.m5;delete save.en_m5}}
  assist(auto||['cf','daf','add','lim','pct','soil','W'].includes(t.id));store();calc()});
 $('copy').onclick=()=>{const en=lang()=='en';
- const txt=[en?'LIFTING PLAN':'PLAN DE LEVAGE',...summary.map(l=>l.split(' : ').map(T).join(en?': ':' : ')),'',en?'METHOD STATEMENT':'MODE OPÉRATOIRE',...ST.map((s,i)=>stDef(i)[0]+'\n'+$('m'+i).value),'',en?'RISK ASSESSMENT':'ANALYSE DES RISQUES',...J.slice(1).map(r=>r.map(T).join(' | ')),'',en?'CHECKLIST':'CHECK-LIST',...CK.map((c,i)=>($('c'+i).checked?'[x] ':'[ ] ')+T(c))].join('\n');
+ const txt=[en?'LIFTING PLAN':'PLAN DE LEVAGE',...summary.map(l=>l.split(' : ').map(T).join(en?': ':' : ')),'',en?'METHOD STATEMENT':'MODE OPÉRATOIRE',...ST.map((s,i)=>stDef(i)[0]+'\n'+$('m'+i).value),'',en?'RISK ASSESSMENT':'ANALYSE DES RISQUES',...riskRows().slice(1).map(r=>r.join(' | ')),'',en?'CHECKLIST':'CHECK-LIST',...CK.map((c,i)=>($('c'+i).checked?'[x] ':'[ ] ')+T(c))].join('\n');
  const fb=()=>{const o=$('out');o.hidden=false;o.value=txt;o.select();$('msg').textContent='Sélectionnez puis copiez le texte.'};
  try{navigator.clipboard.writeText(txt).then(()=>$('msg').textContent='Dossier copié.',fb)}catch(e){fb()}};
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Confirmer : effacer mes saisies';return}try{localStorage.removeItem('levage')}catch(e){}
@@ -763,10 +869,10 @@ function setLang(){
  assist(false);fillP();fillMS();fillExtra();calc();translate();
 }
 $('lang').onclick=()=>{save.lang=lang()=='en'?'fr':'en';store();$('msg').textContent=$('msg2').textContent=$('msg3').textContent='';$('out').hidden=true;setLang()};
-const VERSION='1.5.1';
+const VERSION='1.7.0';
 // ---- export PDF (pdf-lib, licence MIT) ----
 const LIGHT={'--fg':'#17222b','--mut':'#566672','--line':'#c9d2d8','--acc':'#0b5d7a','--card':'#ffffff','--warn':'#96600a','--bad':'#b3261e'};
-const clean=s=>String(s).replace(/π/g,'pi').replace(/ρ/g,'rho').replace(/θ/g,'teta').replace(/√/g,'racine').replace(/−/g,'-').replace(/⛔/g,'[STOP]').replace(/✔/g,'[OK]').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/≈/g,'~').replace(/→/g,'->').replace(/[\u202f\u00a0\t]/g,' ').replace(/[^\n\x20-\x7e\xa0-\xff–—‘’“”•…€Œœ]/g,'?');
+const clean=s=>String(s).replace(/π/g,'pi').replace(/ρ/g,'rho').replace(/θ/g,lang()=='en'?'theta':'teta').replace(/√/g,lang()=='en'?'sqrt':'racine').replace(/\b(9,81|1,25|1,0|7,85|1,084)\b/g,m=>lang()=='en'?m.replace(',','.'):m).replace(/−/g,'-').replace(/⛔/g,'[STOP]').replace(/✔/g,'[OK]').replace(/⚠/g,'[!]').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/≈/g,'~').replace(/→/g,'->').replace(/[\u202f\u00a0\t]/g,' ').replace(/[^\n\x20-\x7e\xa0-\xff–—‘’“”•…€Œœ]/g,'?');
 function svgPng(el){return new Promise((ok,ko)=>{
  const c=el.cloneNode(true), vb=c.getAttribute('viewBox').split(' ').map(Number), w=vb[2], h=vb[3];
  c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',w*3);c.setAttribute('height',h*3);c.removeAttribute('style');
@@ -774,59 +880,152 @@ function svgPng(el){return new Promise((ok,ko)=>{
  x=x.replace(/>/,'><style>text{fill:#566672;font:12px Arial,sans-serif}</style>');
  const i=new Image();i.onload=()=>{const k=document.createElement('canvas');k.width=w*3;k.height=h*3;const g=k.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,k.width,k.height);g.drawImage(i,0,0);ok({url:k.toDataURL('image/png'),w,h})};
  i.onerror=ko;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)})}
+// ---- v1.7 : dossier HSE et QA/QC ----
+const RK=[
+['Chute de charge','Dropped load','Décès, dommage procédé','Fatality, process damage',5,3,'Gréement certifié et inspecté, levage d\'essai, personne sous la charge','Certified and inspected rigging, trial lift, nobody under the load',5,1,'Superviseur levage','Lifting supervisor'],
+['Renversement de grue / affaissement du sol','Crane overturning / ground failure','Décès, perte majeure','Fatality, major loss',5,3,'Étude de sol, réseaux enterrés et caniveaux repérés, tapis, abaque, mise à niveau','Ground study, buried services and drains located, mats, load chart, levelling',5,1,'Appointed Person','Appointed Person'],
+['Poids ou CdG erroné','Wrong weight or CoG','Surcharge, basculement','Overload, tipping',5,3,'Poids certifié, contrôle par calcul, lecture LMI au levage d\'essai, arrêt si écart','Certified weight, calculation cross-check, LMI reading at trial lift, stop if deviation',5,1,'Ingénieur','Engineer'],
+['Rupture d\'oreille, tourillon ou soudure','Lug, trunnion or weld failure','Chute de la colonne','Column drop',5,2,'Note de calcul mécanique, contrôle non destructif des soudures avant levage','Mechanical calculation, NDT of welds before lifting',5,1,'QA/QC','QA/QC'],
+['Écrous d\'ancrage ou tuyauterie non libérés','Anchor nuts or piping still connected','Surcharge brutale','Sudden overload',5,3,'Point d\'arrêt : contrôle visuel de toutes les liaisons, ne jamais arracher','Hold point: visual check of all connections, never pull free',5,1,'Superviseur / QA/QC','Supervisor / QA/QC'],
+['Contact avec ligne électrique','Contact with power line','Électrocution','Electrocution',5,2,'Repérage des lignes, distances de sécurité du site, consignation si nécessaire','Locate lines, site safe clearances, isolate if required',5,1,'HSE','HSE'],
+['Hydrocarbures / H2S / benzène','Hydrocarbons / H2S / benzene','Intoxication, incendie','Poisoning, fire',5,3,'Isolement, joints pleins, tests atmosphère, appareil respiratoire si requis','Isolation, blinds, gas tests, breathing apparatus if required',5,1,'Exploitation / HSE','Operations / HSE'],
+['Sulfure de fer pyrophorique','Pyrophoric iron sulphide','Incendie','Fire',4,3,'Internes maintenus humides, surveillance feu, extincteurs','Keep internals wet, fire watch, extinguishers',4,1,'Exploitation','Operations'],
+['Amiante / fibres dans le calorifuge, NORM','Asbestos / fibres in insulation, NORM','Maladie professionnelle','Occupational disease',4,3,'Diagnostic avant dépose ; retrait par entreprise habilitée ; contrôle NORM','Survey before removal; licensed removal contractor; NORM monitoring',4,1,'HSE','HSE'],
+['Écrasement entre charge et structure','Crushing between load and structure','Décès, blessure grave','Fatality, serious injury',5,3,'Cordes de guidage, positions définies, zone d\'exclusion balisée','Tag lines, defined positions, barricaded exclusion zone',5,1,'Chef de manœuvre','Signaller'],
+['Vent, orage, mauvaise visibilité','Wind, storm, poor visibility','Balancement, collision','Swinging, collision',4,3,'Anémomètre, météo du jour, limite de vent, suspension des travaux','Anemometer, daily forecast, wind limit, stop work',4,1,'Grutier / superviseur','Operator / supervisor'],
+['Chute de hauteur à l\'accrochage','Fall from height during hook-up','Décès','Fatality',5,3,'Nacelle ou échafaudage réceptionné, harnais, plan de sauvetage','MEWP or inspected scaffold, harness, rescue plan',5,1,'Superviseur','Supervisor'],
+['Chute d\'objets','Dropped objects','Blessure grave','Serious injury',4,3,'Retrait ou arrimage des éléments libres, inspection avant levage','Remove or secure loose items, pre-lift inspection',4,1,'QA/QC','QA/QC'],
+['Perte de communication','Loss of communication','Manœuvre non contrôlée','Uncontrolled movement',4,3,'Canal radio dédié, test avant levage, arrêt immédiat si perte','Dedicated radio channel, pre-lift test, immediate stop if lost',4,1,'Chef de manœuvre','Signaller'],
+['Interférence avec unités en service (SIMOPS)','Interference with live units (SIMOPS)','Fuite, incendie','Leak, fire',5,2,'Aucun survol d\'équipement en service, permis coordonnés, information salle de contrôle','No overflying live equipment, coordinated permits, control room informed',5,1,'Exploitation','Operations']];
+const li=()=>lang()=='en'?1:0;
+const level=n=>n>=15?Lg('Élevé','High'):n>=8?Lg('Moyen','Medium'):Lg('Faible','Low');
+const riskRows=()=>[[Lg('Danger','Hazard'),Lg('Conséquence','Consequence'),Lg('Initial G×P','Initial S×L'),Lg('Mesures de maîtrise','Control measures'),Lg('Résiduel G×P','Residual S×L'),Lg('Responsable','Owner')],...RK.map(r=>[r[li()],r[2+li()],`${r[4]}×${r[5]}=${r[4]*r[5]} ${level(r[4]*r[5])}`,r[6+li()],`${r[8]}×${r[9]}=${r[8]*r[9]} ${level(r[8]*r[9])}`,r[10+li()]])];
+const renderRisk=()=>{$('jsa').innerHTML=riskRows().map((r,i)=>'<tr>'+r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')+'</tr>').join('')};
+const blank=(n,c)=>Array.from({length:n},()=>Array(c).fill(' '));
+function dossier(){
+ const L=Lg, val=k=>$(k).value||' ', col=type()=='col', v=k=>f(+$(k).value||0);
+ const out={};
+ out.scope=[[L('Objet','Purpose'),L('Définir les moyens, calculs, contrôles et mesures de sécurité pour le levage de l\'équipement désigné.','Define the means, calculations, checks and safety measures for lifting the designated equipment.')],
+  [L('Portée','Scope'),L('De la préparation jusqu\'à la pose sur support et la clôture des permis. Transport routier, travaux d\'isolement procédé et étude mécanique : documents séparés.','From preparation to set-down and permit close-out. Road transport, process isolation works and mechanical design: separate documents.')],
+  [L('Références','References'),'ASME P30.1, B30.5, B30.9, B30.20, B30.26 ; BS 7121 ; ISO 12480-1 ; ISO 16715 ; IOGP Life-Saving Rules ; '+L('procédures du client et réglementation locale (éditions en vigueur à vérifier).','client procedures and local regulations (check current editions).')],
+  [L('Abréviations','Abbreviations'),L('CdG : centre de gravité. CMU : charge maximale d\'utilisation. LMI : indicateur de moment de charge. ITP : plan d\'inspection et d\'essais. H : point d\'arrêt. W : point témoin. R : revue documentaire.','CoG: centre of gravity. WLL: working load limit. LMI: load moment indicator. ITP: inspection and test plan. H: hold point. W: witness point. R: document review.')]];
+ out.equip=[[L('Type','Type'),T($('aType').selectedOptions[0].textContent)],[L('Repère','Tag'),val('tag')],[L('Poids net + ajouts','Net weight + extras'),v('W')+' t + '+v('add')+' t'],[L('Longueur / hauteur','Length / height'),v('aL')+' m'],[L('Diamètre / largeur','Diameter / width'),v('aD')+' m'],[L('Élévation du support','Support elevation'),v('aE')+' m'],[L('Centre de gravité depuis la base','CoG from base'),v('cg')+L(' m (à confirmer par plan certifié)',' m (confirm with certified drawing)')],[L('Obstacle (hauteur / distance)','Obstacle (height / distance)'),v('aO')+' m / '+v('aOx')+' m']];
+ out.roles=[[L('Rôle','Role'),L('Responsabilités','Responsibilities')],['Appointed Person',L('Prépare et fait approuver le plan, choisit les moyens, autorise les écarts après révision.','Prepares the plan and obtains approval, selects the means, authorises deviations after revision.')],[L('Superviseur levage','Lifting supervisor'),L('Applique le plan sur site, tient le toolbox talk, donne le feu vert.','Applies the plan on site, holds the toolbox talk, gives the go-ahead.')],[L('Grutier','Crane operator'),L('Vérifie la grue et l\'abaque, suit un seul chef de manœuvre, peut refuser le levage.','Checks crane and load chart, follows one signaller, may refuse the lift.')],[L('Chef de manœuvre / élingueur','Signaller / rigger'),L('Inspecte et pose le gréement, guide la charge.','Inspects and fits the rigging, guides the load.')],[L('Responsable HSE','HSE manager'),L('Valide l\'analyse des risques et le plan d\'urgence, contrôle les permis, peut arrêter les travaux.','Validates risk assessment and emergency plan, checks permits, may stop work.')],[L('Ingénieur QA/QC','QA/QC engineer'),L('Tient l\'ITP, vérifie certificats et enregistrements, lève les points d\'arrêt, ouvre les non-conformités.','Maintains the ITP, verifies certificates and records, releases hold points, raises non-conformities.')],[L('Exploitation','Operations'),L('Isole, dégaze et remet l\'équipement ; coordonne les unités voisines.','Isolates, gas-frees and hands over the equipment; coordinates adjacent units.')]];
+ const items=[[L('Grue principale','Main crane'),val('grue')],...(col?[[L('Grue de queue','Tail crane'),val('queue')]]:[]),[L('Élingues (2)','Slings (2)'),'CMU/WLL ≥ '+v('wll')+' t'],[L('Manilles','Shackles'),'CMU/WLL ≥ '+v('sh')+' t'],[L('Palonnier (si requis)','Spreader (if required)'),L('selon étude','per design')],[L('Crochet / moufle','Hook block'),v('hb')+' t'],[L('Tapis de répartition','Outrigger mats'),v('mat')+' m² '+L('mini retenu','selected')],[L('Anémomètre','Anemometer'),'≤ '+v('vmax')+' m/s'],[L('Radios','Radios'),val('radio')]];
+ out.kit=[[L('Matériel','Equipment'),L('Exigence','Requirement'),L('N° certificat','Certificate No.'),L('Validité','Valid until'),'Visa QC'],...items.map(r=>[...r,' ',' ',' '])];
+ out.staff=[[L('Fonction','Function'),L('Nom','Name'),L('Habilitation / N°','Qualification / No.'),L('Validité','Valid until')],...[['Appointed Person','ap'],[L('Superviseur levage','Lifting supervisor'),'sup'],[L('Grutier(s)','Operator(s)'),'op'],[L('Chef de manœuvre','Signaller'),'rg'],[L('Responsable HSE','HSE manager'),'hse'],[L('Inspecteur QA/QC','QA/QC inspector'),'qc']].map(([a,k])=>[a,val(k),' ',' '])];
+ const itp=[[L('Revue et approbation du plan de levage','Review and approval of lifting plan'),L('Plan signé, révision à jour','Signed, current revision'),L('Plan signé','Signed plan'),'H'],
+  [L('Poids et CdG','Weight and CoG'),L('Poids certifié ou estimation justifiée ≤ poids de calcul','Certified weight or justified estimate ≤ design weight'),L('Plan / fiche de poids','Drawing / weight report'),'H'],
+  [L('Oreilles, tourillons, soudures','Lugs, trunnions, welds'),L('Note mécanique approuvée ; CND sans défaut inacceptable','Approved calculation; NDT with no rejectable defect'),L('Note + PV CND','Calculation + NDT report'),'H'],
+  [L('Certificats grues et accessoires','Crane and rigging certificates'),L('Valides à la date du levage, repères concordants','Valid on lift date, matching IDs'),L('Registre matériel','Equipment register'),'H'],
+  [L('Habilitations du personnel','Personnel qualifications'),L('Valides et adaptées','Valid and appropriate'),L('Registre personnel','Personnel register'),'R'],
+  [L('Isolement et dégazage','Isolation and gas-freeing'),L('Joints pleins posés, tests conformes aux seuils du site','Blinds fitted, tests within site limits'),L('Certificat de dégazage','Gas-free certificate'),'H'],
+  [L('Sol et calage','Ground and mats'),L('Pression ≤ ','Pressure ≤ ')+v('soil')+' kPa',L('PV de réception','Acceptance record'),'W'],
+  [L('Installation et configuration grue','Crane set-up and configuration'),L('Portée ','Radius ')+v('R')+L(' m, flèche conforme à l\'abaque, niveau contrôlé',' m, boom per load chart, level checked'),L('Check-list grue','Crane check-list'),'W'],
+  [L('Inspection du gréement','Rigging inspection'),L('Aucune déformation, coupure, usure ou repère illisible','No deformation, cuts, wear or illegible tags'),L('Fiche d\'inspection','Inspection sheet'),'W'],
+  [L('Libération des ancrages et liaisons','Release of anchors and connections'),L('Toutes les liaisons déposées','All connections removed'),'Check-list','H'],
+  [L('Levage d\'essai 100-200 mm','Trial lift 100-200 mm'),L('LMI ≤ charge prévue, charge stable, sol sans tassement','LMI ≤ planned load, stable load, no settlement'),L('Relevé LMI','LMI reading'),'H'],
+  [col?L('Retournement et pose','Upending and laying down'):L('Déplacement et pose','Travel and set-down'),L('Utilisation ≤ ','Utilisation ≤ ')+v('lim')+L(' %, vent ≤ ',' %, wind ≤ ')+v('vmax')+' m/s',L('Rapport de levage','Lift report'),'W'],
+  [L('Clôture','Close-out'),L('Équipement calé, brides obturées, permis clos','Equipment secured, flanges blanked, permits closed'),L('Rapport final','Final report'),'R']];
+ out.itp=[['N°',L('Activité','Activity'),L('Critère d\'acceptation','Acceptance criterion'),L('Enregistrement','Record'),'H/W/R','QC',L('Client','Client')],...itp.map((r,i)=>[String(i+1),...r,' ',' '])];
+ out.hse=[[L('Permis requis','Permits required'),L('Travail et levage ; selon le cas : travail en hauteur, travail à chaud, espace confiné, fouille. N° permis : ','Work and lifting; as applicable: height, hot work, confined space, excavation. Permit No.: ')+val('ptw')],
+  ['EPI / PPE',L('Casque avec jugulaire, chaussures, gants, lunettes, gilet, vêtement antiflamme, détecteur multigaz / H2S ; harnais en hauteur.','Helmet with chin strap, safety boots, gloves, glasses, hi-vis, flame-resistant clothing, multi-gas / H2S detector; harness at height.')],
+  [L('Zone d\'exclusion','Exclusion zone'),L('Balisage et guetteurs ; rayon indicatif sur la vue en plan, à ajuster sur site. Personne sous la charge.','Barriers and watchers; indicative radius on the plan view, adjust on site. Nobody under the load.')],
+  [L('Arrêt des travaux','Stop work'),L('Vent > ','Wind > ')+v('vmax')+L(' m/s, orage ou foudre, visibilité insuffisante, alarme site, perte radio, écart de charge, intrusion. Toute personne peut dire STOP.',' m/s, storm or lightning, poor visibility, site alarm, radio loss, load deviation, intrusion. Anyone may call STOP.')],
+  [L('Coordination','SIMOPS'),L('Informer la salle de contrôle avant et après ; suspendre les travaux incompatibles dans la zone.','Inform the control room before and after; suspend incompatible work in the area.')],
+  [L('Environnement','Environment'),L('Bacs de rétention sous les brides, kit antipollution, déchets et calorifuge triés et tracés.','Drip trays under flanges, spill kit, waste and insulation segregated and traced.')],
+  [L('Fatigue et éclairage','Fatigue and lighting'),L('Levage de jour de préférence ; équipe reposée ; levage de nuit seulement avec étude d\'éclairage.','Daylight lifting preferred; rested crew; night lifts only with a lighting study.')]];
+ out.emer=[[L('Scénario','Scenario'),L('Actions immédiates','Immediate actions')],[L('Alarme site / fuite de gaz','Site alarm / gas release'),L('Stopper, mettre la charge en sécurité si possible sans danger, couper les moteurs, rejoindre le point de rassemblement.','Stop, make the load safe if it can be done safely, stop engines, go to muster point.')],[L('Incendie','Fire'),L('Alerter, évacuer, extincteur seulement si feu naissant et personnel formé.','Raise alarm, evacuate, extinguisher only for incipient fire by trained staff.')],[L('Blessé / personne suspendue','Casualty / suspended person'),L('Appeler les secours, appliquer le plan de sauvetage, ne pas se mettre en danger.','Call emergency services, apply rescue plan, do not put yourself at risk.')],[L('Défaillance de grue','Crane failure'),L('Évacuer la zone, ne pas approcher, appeler le spécialiste et le client.','Clear the area, do not approach, call the specialist and the client.')],[L('Contact électrique','Electrical contact'),L('Grutier reste en cabine sauf danger ; personne ne touche la grue ; faire couper l\'alimentation.','Operator stays in cab unless in danger; nobody touches the crane; have power isolated.')],[L('Urgence site','Site emergency number'),val('urg')],[L('Point de rassemblement / infirmerie','Muster point / clinic'),' ']];
+ out.com=[[L('Canal radio','Radio channel'),val('radio')],[L('Règle','Rule'),L('Un seul chef de manœuvre identifié. Signaux gestuels selon ISO 16715. Ordre répété par radio ; silence = arrêt du mouvement.','One identified signaller. Hand signals per ISO 16715. Radio orders repeated back; silence = stop movement.')],['STOP',L('Accepté de toute personne, immédiatement.','Accepted from anyone, immediately.')]];
+ out.post=[[L('Point','Item'),L('Résultat','Result')],...[L('Début / fin du levage','Lift start / end'),L('Charge LMI maximale relevée','Maximum LMI load read'),L('Vent maximal mesuré','Maximum wind measured'),L('Écarts au plan (révision / MOC)','Deviations from plan (revision / MOC)'),L('Non-conformités (N° NCR)','Non-conformities (NCR No.)'),L('Incidents / presqu\'accidents','Incidents / near misses'),L('Retour d\'expérience','Lessons learned')].map(a=>[a,' \n '])];
+ return out;
+}
 async function makePdf(){
  const {PDFDocument,StandardFonts,rgb}=PDFLib, en=lang()=='en', L=(a,b)=>en?b:a;
  const doc=await PDFDocument.create(), F1=await doc.embedFont(StandardFonts.Helvetica), F2=await doc.embedFont(StandardFonts.HelveticaBold);
- const W=595,H=842,M=40,CW=W-2*M, blue=rgb(.04,.365,.478), ink=rgb(.09,.13,.17), grey=rgb(.75,.79,.82);
+ const W=595,H=842,M=40,CW=W-2*M, blue=rgb(.04,.365,.478), ink=rgb(.09,.13,.17), grey=rgb(.75,.79,.82), red=rgb(.7,.15,.12);
  const sheets=[], pics=new Map();
  const col2css=c=>c?`rgb(${c.red*255},${c.green*255},${c.blue*255})`:'#000';
  const sheet=()=>{const real=doc.addPage([W,H]), cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;
   const g=cv.getContext('2d');g.scale(2,2);g.fillStyle='#fff';g.fillRect(0,0,W,H);
   const p={cv,
    drawText(t,o){real.drawText(t,o);g.fillStyle=col2css(o.color);g.font=(o.font===F2?'bold ':'')+o.size+'px Helvetica,Arial,sans-serif';g.fillText(t,o.x,H-o.y,o.font.widthOfTextAtSize(t,o.size))},
-   drawRectangle(o){real.drawRectangle(o);g.strokeStyle=col2css(o.borderColor);g.lineWidth=o.borderWidth;g.strokeRect(o.x,H-o.y-o.height,o.width,o.height)},
+   drawRectangle(o){real.drawRectangle(o);if(o.color){g.fillStyle=col2css(o.color);g.fillRect(o.x,H-o.y-o.height,o.width,o.height)}if(o.borderColor){g.strokeStyle=col2css(o.borderColor);g.lineWidth=o.borderWidth;g.strokeRect(o.x,H-o.y-o.height,o.width,o.height)}},
    drawLine(o){real.drawLine(o);g.strokeStyle=col2css(o.color);g.lineWidth=o.thickness;g.beginPath();g.moveTo(o.start.x,H-o.start.y);g.lineTo(o.end.x,H-o.end.y);g.stroke()},
    drawImage(img,o){real.drawImage(img,o);g.drawImage(pics.get(img),o.x,H-o.y-o.height,o.width,o.height)}};
   sheets.push(p);return p};
  const embed=async url=>{const img=await doc.embedPng(url), i=new Image();i.src=url;await i.decode();pics.set(img,i);return img};
- let pg,y; const page=()=>{pg=sheet();y=H-M};
+ let pg,y; const page=()=>{pg=sheet();y=H-M-14};
  const need=h=>{if(y-h<M+14)page()};
  const wrap=(t,f,s,w)=>{const out=[];for(const para of clean(t).split('\n')){let l='';for(let word of para.split(' ')){
    while(f.widthOfTextAtSize(word,s)>w){let n=word.length-1;while(n>1&&f.widthOfTextAtSize(word.slice(0,n),s)>w)n--;if(l){out.push(l);l=''}out.push(word.slice(0,n));word=word.slice(n)}
    const t2=l?l+' '+word:word;if(f.widthOfTextAtSize(t2,s)>w){out.push(l);l=word}else l=t2}out.push(l)}return out};
  const text=(t,o={})=>{const f=o.b?F2:F1,s=o.s||10;for(const l of wrap(t,f,s,CW)){need(s+4);y-=s+4;pg.drawText(l,{x:M,y,size:s,font:f,color:o.c||ink})}};
- const title=t=>{need(60);y-=12;text(t,{b:1,s:13,c:blue});pg.drawLine({start:{x:M,y:y-4},end:{x:W-M,y:y-4},thickness:1,color:blue});y-=8};
- const table=(rows,fr,head)=>{rows.forEach((r,i)=>{const b=head&&!i,cells=r.map((c,j)=>wrap(c,b?F2:F1,9,CW*fr[j]-8)),h=Math.max(...cells.map(c=>c.length))*11+7;
-   need(h);let x=M;cells.forEach((c,j)=>{const w=CW*fr[j];pg.drawRectangle({x,y:y-h,width:w,height:h,borderColor:grey,borderWidth:.7});c.forEach((l,k)=>pg.drawText(l,{x:x+4,y:y-11-k*11,size:9,font:b?F2:F1,color:ink}));x+=w});y-=h})};
+ const toc=[]; let num=0;
+ const title=(t,room=90)=>{need(room);y-=12;const name=++num+'. '+t;toc.push([name,sheets.length]);text(name,{b:1,s:13,c:blue});pg.drawLine({start:{x:M,y:y-4},end:{x:W-M,y:y-4},thickness:1,color:blue});y-=10};
+ const table=(rows,fr,head,size=9)=>{
+  const lay=(r,b)=>{const cells=r.map((c,j)=>wrap(c,b?F2:F1,size,CW*fr[j]-8));return{cells,b,h:Math.max(...cells.map(c=>c.length))*(size+2)+7}};
+  const put=({cells,b,h})=>{let x=M;cells.forEach((c,j)=>{const w=CW*fr[j];pg.drawRectangle({x,y:y-h,width:w,height:h,borderColor:grey,borderWidth:.7,...(b?{color:rgb(.91,.94,.95)}:{})});c.forEach((l,k)=>pg.drawText(l,{x:x+4,y:y-size-2-k*(size+2),size,font:b?F2:F1,color:ink}));x+=w});y-=h};
+  const hd=head?lay(rows[0],true):null;
+  rows.forEach((r,i)=>{const row=i==0&&hd?hd:lay(r,false), extra=i==0&&hd&&rows[1]?lay(rows[1],false).h:0;
+   if(y-row.h-extra<M+14){page();if(hd&&i)put(hd)}put(row)})};
+ const D=dossier(), bad=$('verdict').className.includes('bad'), alertC=$('verdict').textContent.includes('⚠');
+ // page de garde
+ page();const cover=pg;
+ text(L('PLAN DE LEVAGE ET MODE OPÉRATOIRE','LIFTING PLAN AND METHOD STATEMENT'),{b:1,s:18,c:blue});
+ text(val2('projet')+'  |  '+val2('tag'),{b:1,s:11});y-=6;
+ table([[L('N° document','Document No.'),val2('doc'),L('Révision','Revision'),val2('rev')],[L('Client','Client'),val2('client'),L('Lieu','Location'),val2('lieu')],[L('Statut','Status'),L('POUR APPROBATION','FOR APPROVAL'),L('Édité le','Issued'),new Date().toLocaleDateString(en?'en-GB':'fr-FR')]],[.17,.33,.17,.33]);
+ y-=8;text(T($('verdict').textContent.trim()),{b:1,s:11,c:bad||alertC?red:rgb(.12,.48,.27)});
+ y-=8;text(L('Historique des révisions','Revision history'),{b:1});y-=3;
+ table([['Rev.','Date',L('Description','Description'),L('Auteur','Author')],[val2('rev'),new Date().toLocaleDateString(en?'en-GB':'fr-FR'),L('Émission pour approbation','Issued for approval'),val2('ap')],...blank(2,4)],[.1,.17,.48,.25],true);
+ y-=8;text(L('Approbations','Approvals'),{b:1});y-=3;
+ table([[L('Rôle','Role'),L('Nom','Name'),'Signature','Date'],...[L('Préparé : Appointed Person','Prepared: Appointed Person'),L('Vérifié : ingénieur levage','Checked: lifting engineer'),L('Vérifié : responsable HSE','Checked: HSE manager'),L('Vérifié : ingénieur QA/QC','Checked: QA/QC engineer'),L('Approuvé : client','Approved: client')].map(r=>[r,' \n ',' ',' '])],[.38,.27,.2,.15],true);
+ y-=14;const tocY=y;
  page();
- text(L('PLAN DE LEVAGE PÉTROLIER','OIL & GAS LIFTING PLAN'),{b:1,s:18,c:blue});
- text(L('Application créée par Kamel Nasralli','Application created by Kamel Nasralli')+' · Version '+VERSION+' · '+new Date().toLocaleDateString(en?'en-GB':'fr-FR'),{s:9});
- y-=6; text(T($('verdict').textContent.trim()),{b:1,s:12,c:$('verdict').className.includes('bad')?rgb(.7,.15,.12):rgb(.12,.48,.27)});
- title(L('Informations et calculs','Information and calculations'));
- table(summary.map((l,i)=>{const [a,...b]=l.split(' : '),v=b.join(' : ');return[T(a),i<P.length?v:T(v)]}),[.42,.58]);
+ title(L('Objet, portée et références','Purpose, scope and references'));table(D.scope,[.18,.82]);
+ title(L('Fiche équipement','Equipment data sheet'));table(D.equip,[.42,.58]);
+ title(L('Rôles et responsabilités','Roles and responsibilities'));table(D.roles,[.25,.75],true);
+ title(L('Informations et résultats','Information and results'));
+ table(summary.map((l,i)=>{const [a,...b]=l.split(' : '),v=b.join(' : ');return[T(a),i<P.length&&v!='à renseigner'?v:T(v)]}),[.42,.58]);
  const res=[...$('reco').querySelectorAll('.r')];
  if(res.length){title(L('Grue et gréement proposés','Proposed crane and rigging'));table(res.map(r=>[T(r.children[0].textContent),T(r.children[1].textContent)]),[.42,.58])}
- page();title(L('Note de calcul','Calculation note'));
- for(const [t,r] of NOTE){need(50);y-=6;text(t,{b:1,s:11});y-=2;table(r,[.27,.48,.25])}
- const wc=weightCheck();if(wc){title(L('Contrôle du poids','Weight cross-check'));table([...wc.rows.map(r=>[r[0],r[1],f(r[2])+' t']),[L('Poids estimé','Estimated weight'),'',f(wc.total)+' t']],[.37,.43,.2])}
- need(130);title(L('Registre d\'isolement tuyauterie','Piping isolation register'));table(isoRows(),[.34,.1,.22,.18,.16],true);
+ title(L('Note de calcul','Calculation note'),140);
+ for(const [t,r] of NOTE){need(60);y-=6;text(t,{b:1,s:11});y-=2;table(r,[.27,.48,.25])}
+ const wc=weightCheck();if(wc){title(L('Contrôle du poids','Weight cross-check'),180);table([...wc.rows.map(r=>[r[0],r[1],f(r[2])+' t']),[L('Poids estimé','Estimated weight'),'',f(wc.total)+' t']],[.37,.43,.2])}
  const draws=[...document.querySelectorAll('#sk1 svg,#sk3 svg')], up=type()=='col'?[...document.querySelectorAll('#sk2 svg')]:[];
  if(draws.length){page();title(L('Croquis de principe','Schematic sketches'));
-  {const gap=10,cw=(CW-gap)/2;need(480);let h=0,i=0;for(const el of draws){const p=await svgPng(el),img=await embed(p.url),k=Math.min(cw/p.w,480/p.h);pg.drawImage(img,{x:M+i++*(cw+gap),y:y-p.h*k,width:p.w*k,height:p.h*k});h=Math.max(h,p.h*k)}y-=h+14}
+  {const gap=10,cw=(CW-gap)/2;let h=0,i=0;for(const el of draws){const p=await svgPng(el),img=await embed(p.url),k=Math.min(cw/p.w,470/p.h);pg.drawImage(img,{x:M+i++*(cw+gap),y:y-p.h*k,width:p.w*k,height:p.h*k});h=Math.max(h,p.h*k)}y-=h+14}
   if(up.length){need(150);const cw=CW/3;let h=0,i=0;for(const el of up){const p=await svgPng(el),img=await embed(p.url),k=cw/p.w;h=p.h*k;pg.drawImage(img,{x:M+i++*cw,y:y-h,width:cw,height:h})}y-=h+8;text(upNote(),{s:8})}
   text(L('Croquis de principe, à vérifier sur site. Ce ne sont pas des plans d\'exécution.','Schematic only, to be verified on site. Not construction drawings.'),{s:8})}
- page();title(L('Mode opératoire (Method Statement)','Method Statement'));
- ST.forEach((s,i)=>{need(40);y-=4;text(stDef(i)[0],{b:1,s:11});text($('m'+i).value)});
- title(L('Analyse des risques (JSA)','Job Safety Analysis (JSA)'));
- table(J.map(r=>r.map(T)),[.25,.2,.4,.15],true);
- title(L('Check-list avant levage','Pre-lift checklist'));
- CK.forEach((c,i)=>text(($('c'+i).checked?'[X]  ':'[  ]  ')+T(c)));
- title(L('Approbations','Approvals'));
- table([[L('Rôle','Role'),L('Nom','Name'),'Signature / date'],...[L('Préparé (Appointed Person)','Prepared (Appointed Person)'),L('Vérifié (ingénieur)','Checked (engineer)'),L('Approuvé (client)','Approved (client)')].map(r=>[r,' \n ',' '])],[.4,.3,.3],true);
- y-=8;text(L('Outil d\'aide : capacités de grues indicatives. Vérifier avec l\'abaque constructeur et faire approuver par une personne compétente.','Support tool: crane capacities are indicative. Check against the manufacturer load chart and obtain approval by a competent person.'),{s:8});
- const all=sheets;all.forEach((p,i)=>p.drawText('Page '+(i+1)+' / '+all.length,{x:W-M-50,y:22,size:8,font:F1,color:ink}));
+ title(L('Matériel et certificats','Equipment and certificates'),150);table(D.kit,[.23,.3,.19,.16,.12],true,8.5);
+ title(L('Personnel et habilitations','Personnel and qualifications'),150);table(D.staff,[.25,.3,.27,.18],true);
+ title(L('Mode opératoire (Method Statement)','Method Statement'),140);
+ ST.forEach((s,i)=>{need(50);y-=4;text(stDef(i)[0],{b:1,s:11});text($('m'+i).value)});
+ title(L('Registre d\'isolement tuyauterie','Piping isolation register'),130);table(isoRows(),[.34,.1,.22,.18,.16],true);
+ title(L('Plan d\'inspection et d\'essais (ITP)','Inspection and test plan (ITP)'),160);table(D.itp,[.05,.21,.3,.17,.09,.08,.1],true,8);
+ title(L('Exigences HSE','HSE requirements'),140);table(D.hse,[.2,.8]);
+ title(L('Analyse des risques (JSA)','Job Safety Analysis (JSA)'),140);
+ text(L('Cotation G (gravité 1-5) × P (probabilité 1-5) : 1-7 faible, 8-14 moyen, 15-25 élevé. Cotations proposées, à valider par l\'équipe HSE.','Scoring S (severity 1-5) × L (likelihood 1-5): 1-7 low, 8-14 medium, 15-25 high. Proposed scores, to be validated by the HSE team.'),{s:8});y-=3;
+ table(riskRows(),[.18,.14,.11,.33,.11,.13],true,8);
+ title(L('Plan d\'urgence','Emergency plan'),150);table(D.emer,[.28,.72],true);
+ title(L('Communication','Communication'),80);table(D.com,[.2,.8]);
+ title(L('Check-list avant levage','Pre-lift checklist'),170);
+ table([[L('Contrôle','Check'),L('Fait','Done'),'Visa'],...CK.map((c,i)=>[T(c),$('c'+i).checked?'X':' ',' '])],[.72,.1,.18],true);
+ title(L('Toolbox talk : feuille de présence','Toolbox talk attendance'),200);table([[L('Nom','Name'),L('Société / fonction','Company / role'),'Signature'],...blank(10,3)],[.36,.36,.28],true,11);
+ title(L('Rapport après levage','Post-lift report'),200);table(D.post,[.4,.6],true);
+ y-=8;text(L('Outil d\'aide : capacités de grues indicatives. Vérifier avec l\'abaque constructeur et faire approuver par une personne compétente. Application créée par Kamel Nasralli, version ','Support tool: crane capacities are indicative. Check against the manufacturer load chart and obtain approval by a competent person. Application created by Kamel Nasralli, version ')+VERSION+'.',{s:8});
+ // sommaire sur la page de garde, puis en-têtes et pieds de page
+ let ty=tocY;const put=(t,x,yy,s,f=F1)=>cover.drawText(clean(t),{x,y:yy,size:s,font:f,color:ink});
+ put(L('Sommaire','Contents'),M,ty,10,F2);
+ const half=Math.ceil(toc.length/2);toc.forEach(([t,p],i)=>{const x=M+(i<half?0:CW/2),yy=ty-13-(i%half)*11;put(t,x,yy,8);put('p. '+p,x+CW/2-34,yy,8)});
+ sheets.forEach((p,i)=>{
+  p.drawText(clean(val2('doc')+'  Rev. '+val2('rev')+'  |  '+val2('tag')),{x:M,y:H-26,size:8,font:F1,color:blue});
+  p.drawLine({start:{x:M,y:H-31},end:{x:W-M,y:H-31},thickness:.5,color:grey});
+  p.drawText('Page '+(i+1)+' / '+sheets.length,{x:W-M-50,y:22,size:8,font:F1,color:ink});
+  p.drawText(clean(L('Copie non contrôlée après impression','Uncontrolled copy when printed')),{x:M,y:22,size:8,font:F1,color:ink})});
  return {bytes:await doc.save(),canvases:sheets.map(p=>p.cv)};
 }
+const val2=k=>$(k).value.trim()||Lg('à compléter','to be completed');
 const dlCap=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null);
 let busy=false, made=null;
 const say=(a,b)=>{const t=lang()=='en'?b:a;for(const i of ['msg','msg2','msg3'])$(i).textContent=t};
@@ -856,6 +1055,6 @@ async function downloadPdf(){
 $('pdf').onclick=$('pdf2').onclick=showPdf;$('dl').onclick=downloadPdf;$('pvclose').onclick=()=>{closePv();say('','')};
 if(window.STANDALONE){$('pvprint').hidden=false;$('pvprint').onclick=()=>window.print()}
 for(const ev of ['input','click'])document.addEventListener(ev,e=>{if(made&&(ev=='input'||e.target.closest('#lang,#reset,#cranes button')))closePv()},true);
-new MutationObserver(translate).observe(document.querySelector('.wrap'),{subtree:true,childList:true,characterData:true});
+new MutationObserver(m=>{if(!m.every(x=>x.target.nodeType==1&&x.target.closest('#s8')))translate()}).observe(document.querySelector('.wrap'),{subtree:true,childList:true,characterData:true});
 tab(0);assist(!save.auto);setLang();
 </script>
