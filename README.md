@@ -1,24 +1,19 @@
-# <img src="icon.svg" width="40" alt=""> Plan de levage pétrolier
+# Métré Tuyauterie
 
-**Version 1.7.0** · Aide / Help : `aide.html`
+Application web pour créer les spools d'un isométrique : on choisit l'ISO (et la page), une pièce de sa liste de matériel, la quantité (ou la longueur d'un tube) et le numéro du spool. Elle fonctionne dans le navigateur, sans serveur ; les données restent sur l'appareil.
 
-Application créée par **Kamel Nasralli**.
+**Créé par Kamel Nasralli** · Version 13.25 · Licence MIT
 
-Application HTML (un seul fichier, en français) pour préparer un levage en raffinerie ou installation pétrolière.
+## Fonctionnalités
 
-## Fonctions
-- Saisie du poids et des dimensions de l'équipement
-- Pré-sélection de la grue principale et de la grue de queue
-- Extension de flèche (fléchette) et contrôle du dégagement de la flèche
-- Croquis de manutention (élévation, implantation, retournement)
-- Élingues, manilles, tapis, retournement, pression au sol, vent
-- Plan de levage, mode opératoire, analyse des risques, check-list
+- **Créer spools** (onglet d'ouverture) : description en liste déroulante, quantité, n° de spool ; tubes répartis sur plusieurs spools (longueur découpée) avec leurs deux extrémités et la longueur de coupe ; joints à souder réglables par pièce (auto, 0 à 4) ; affectation de plusieurs pièces à la fois ; récapitulatif par spool (pièces, joints, pouces, kg).
+- **Assemblage, Information, Rapport par spool** : liste de matériel, poids, surface de peinture, totaux par ISO et par spool.
+- **Soudure, Soudure atelier (SW) et chantier (FW)** : joints et pouces à souder calculés sur la liste de matériel, une soudure par joint, filtre ISO + page.
+- **Scanner d'isométriques** : lecture du cartouche et du tableau de liste de matériel uniquement ; joints calculés par les règles.
+- Export CSV / Excel / .json.
 
-## Utilisation
-Ouvrir `index.html` dans un navigateur.
+Les données de cette application sont séparées de celles de « Poids tuyauterie + scan » : on peut utiliser les deux sur le même site. Pour passer un projet de l'une à l'autre, utiliser la sauvegarde .json.
 
-## Avertissement
-Outil d'aide à la préparation uniquement. Les capacités de grues intégrées sont **indicatives** et ne sont pas des abaques constructeur. Chaque levage doit être vérifié avec l'abaque de la grue réelle et approuvé par une personne compétente.
+## Installation
 
-## English
-**Oil & gas lifting plan**, application created by **Kamel Nasralli**. Single-file HTML app, French and English (language button at the top). Open `index.html` in a browser. Preparation aid only: built-in crane capacities are indicative, not manufacturer load charts. Every lift must be checked against the real chart and approved by a competent person.
+Déposer tout le contenu du dossier à la racine du dépôt GitHub Pages (index.html, manifest.webmanifest, sw.js, icônes).
